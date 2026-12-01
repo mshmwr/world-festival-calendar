@@ -280,6 +280,10 @@ const enText = await en.evaluate(() => document.body.innerText);
 check("英文版：顯示英文國名與介面", enText.includes("Japan") && enText.includes("Public holiday"));
 await en.click('[data-tab="ev"]');
 check("英文版：活動清單沒有殘留中文", await en.evaluate(() => { const t = [...document.querySelectorAll("#side, #mtitle, #crow")].map(e => e.innerText).join(""); return !/[\u4e00-\u9fff]/.test(t.replace(/[（）]/g, "")); }));
+await en.goto(page_url + "en/e/");
+const guide = await en.getAttribute("main a[href$='.html']", "href");
+await en.goto(page_url + "en/e/" + guide);
+check("英文活動頁可開啟且有日期表", (await en.$$("table.dates tr")).length >= 1 && /\d{4}/.test(await en.textContent("h1")));
 await en.goto(page_url + "en/c/jp.html");
 check("英文國家頁可開啟", (await en.textContent("h1")).includes("Japan"));
 

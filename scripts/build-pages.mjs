@@ -469,7 +469,11 @@ ${supportHTMLEn(up)}
 `;
 }
 
-const evLiEn = (x, extra = "") => `<li><span class="dt">${fmtSpanEn(x.span)}${x.a ? " (approx.)" : ""}</span> <span class="t ${x.t}">${TYPE_EN[x.t]}</span> <b>${esc(x.n)}</b>${extra}: ${esc(x.x)}${evSrc(x, "Sources: ", ", ")}</li>`;
+// 有英文活動頁的活動，名稱連到該頁（key：國家|縣|英文名稱；由 eventPagesEn 填入）
+const GUIDE = new Map();
+const guideKey = x => `${x.c}|${x.p || ""}|${x.n}`;
+const evNameEn = (x, up) => GUIDE.has(guideKey(x)) ? `<a href="${up}en/e/${GUIDE.get(guideKey(x))}.html"><b>${esc(x.n)}</b></a>` : `<b>${esc(x.n)}</b>`;
+const evLiEn = (x, extra = "") => `<li><span class="dt">${fmtSpanEn(x.span)}${x.a ? " (approx.)" : ""}</span> <span class="t ${x.t}">${TYPE_EN[x.t]}</span> ${evNameEn(x, "../../")}${extra}: ${esc(x.x)}${evSrc(x, "Sources: ", ", ")}</li>`;
 const monthNavEn = (up, current) => `<nav class="months" aria-label="Months">${MONTHS.map(m => m === current ? `<span>${EN_MON[m - 1]}</span>` : `<a href="${up}en/m/${m}.html">${EN_MON[m - 1]}</a>`).join(" ")}</nav>`;
 function regionNavEn(E, up, current) {
   return `<nav class="all" aria-labelledby="all-h"><h2 id="all-h">Countries</h2>${E.regions.map(r => {
@@ -561,9 +565,122 @@ ${regionNavEn(E, "../../")}`;
 function indexLinksEn(E) {
   return `<nav class="seo-links" aria-labelledby="seo-h">
     <h2 id="seo-h">Months and countries</h2>
+    <p><a href="e/"><b>Festival &amp; event guides ${YEAR}</b></a></p>
     <p>${MONTHS.map(m => `<a href="m/${m}.html">${EN_MONTHS[m - 1]}</a>`).join(" ")}</p>
 ${E.regions.map(r => `    <p><b>${esc(r.n)}</b> ${Object.entries(E.countries).filter(([, c]) => c.r === r.k).map(([k, c]) => `<a href="c/${k.toLowerCase()}.html">${esc(c.n)}</a>`).join(" ")}</p>`).join("\n")}
   </nav>`;
+}
+
+// ---------- 英文活動頁（en/e/）：每個大型活動一頁，鎖定高廣告單價市場的「活動名稱 + 年份」搜尋 ----------
+const EV_YEAR = YEAR;
+const DOW = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const FOLD = { "ı": "i", "ø": "o", "æ": "ae", "ß": "ss", "ł": "l", "đ": "d", "þ": "th", "ð": "d", "œ": "oe" };
+const slugify = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[ıøæßłđþðœ]/g, ch => FOLD[ch]).replace(/['’]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70).replace(/-$/, "");
+const dayNum = (y, m, d) => Date.UTC(y, m - 1, d) / 864e5;
+// 某一年的期間（天數區間）；沒有該年資料回傳 null
+function interval(e, y) {
+  const spec = e.d || e.y?.[y];
+  if (!spec) return null;
+  const [a, b = a] = spec.split("~");
+  const [sm, sd] = a.split("-").map(Number), [em, ed] = b.split("-").map(Number);
+  const cross = em < sm || (em === sm && ed < sd);
+  return { y, s: [sm, sd], e: [em, ed], from: dayNum(y, sm, sd), to: dayNum(cross ? y + 1 : y, em, ed), cross };
+}
+const fmtDay = (y, [m, d]) => `${DOW[new Date(Date.UTC(y, m - 1, d)).getUTCDay()].slice(0, 3)} ${EN_MON[m - 1]} ${d}, ${y}`;
+const fmtIv = iv => iv.from === iv.to ? fmtDay(iv.y, iv.s) : `${fmtDay(iv.y, iv.s)} – ${fmtDay(iv.cross ? iv.y + 1 : iv.y, iv.e)}`;
+const fmtIvShort = iv => fmtIv(iv).replace(/, \d{4}/g, "");
+const isoDay = (y, [m, d]) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+function featuredList(D) {
+  const { events } = read("featured-events.json");
+  const used = new Set();
+  return events.map(f => {
+    const i = D.evs.findIndex(e => e.c === f.c && e.n === f.n && (e.p || "") === (f.p || ""));
+    if (i < 0) throw new Error(`featured-events.json 找不到活動：${f.c} ${f.n}`);
+    return i;
+  }).map(i => ({ i }));
+}
+
+function eventPagesEn(D, E) {
+  const list = featuredList(D);
+  const slugs = new Map();
+  for (const it of list) {
+    const e = E.evs[it.i];
+    let s = slugify(e.n);
+    if (slugs.has(s)) s = `${s}-${e.c.toLowerCase()}`;
+    slugs.set(s, it.i); it.slug = s; GUIDE.set(guideKey(e), s);
+  }
+  const bySlugIdx = new Map(list.map(it => [it.i, it.slug]));
+  const files = {};
+  for (const it of list) files[`en/e/${it.slug}.html`] = eventPageEn(D, E, it.i, bySlugIdx);
+  files["en/e/index.html"] = eventIndexEn(E, list);
+  return { files, paths: ["en/e/", ...list.map(it => `en/e/${it.slug}.html`)] };
+}
+
+function eventPageEn(D, E, i, bySlugIdx) {
+  const e = E.evs[i], zh = D.evs[i], c = E.countries[e.c], code = e.c.toLowerCase();
+  const rn = E.regions.find(r => r.k === c.r).n;
+  const place = e.p ? `${E.prefName[e.p]}, ${c.n}` : c.n;
+  const all = [EV_YEAR - 1, EV_YEAR, EV_YEAR + 1].map(y => interval(e, y)).filter(Boolean);
+  const ivs = all.some(iv => iv.y >= EV_YEAR) ? all.filter(iv => iv.y >= EV_YEAR) : all.slice(-1);
+  const main = interval(e, EV_YEAR) || ivs.at(-1);
+  const approx = e.a ? " (approx.)" : "";
+  const near = (x, pad = 0) => { const iv = interval(x, main.y); return iv && iv.from <= main.to + pad && iv.to >= main.from - pad; };
+  const link = j => bySlugIdx.has(j) ? `<a href="${bySlugIdx.get(j)}.html">${esc(E.evs[j].n)}</a>` : `<b>${esc(E.evs[j].n)}</b>`;
+  const li = j => { const x = E.evs[j], iv = interval(x, main.y); return `<li><span class="dt">${fmtIvShort(iv)}${x.a ? " (approx.)" : ""}</span> <span class="t ${x.t}">${TYPE_EN[x.t]}</span> ${link(j)}${x.p && x.p !== e.p ? ` (${esc(E.prefName[x.p])})` : ""}: ${esc(x.x)}</li>`; };
+  const idx = E.evs.map((_, j) => j).filter(j => j !== i);
+  const hol = idx.filter(j => E.evs[j].c === e.c && E.evs[j].t === "H" && near(E.evs[j], 3));
+  const same = idx.filter(j => E.evs[j].c === e.c && E.evs[j].t !== "H" && near(E.evs[j])).sort((a, b) => (E.evs[a].t === "S") - (E.evs[b].t === "S")).slice(0, 10);
+  const region = idx.filter(j => E.evs[j].c !== e.c && E.countries[E.evs[j].c].r === c.r && "FG".includes(E.evs[j].t) && near(E.evs[j])).slice(0, 8);
+  const sortIv = js => js.sort((a, b) => interval(E.evs[a], main.y).from - interval(E.evs[b], main.y).from);
+  const ex = (e.p ? E.japan.prefectures.find(p => p.id === e.p).ex : c.ex) || [];
+  const sights = e.p ? E.japan.prefectures.find(p => p.id === e.p).s.slice(0, 8) : c.s.slice(0, 8);
+  const months = [...new Set([main.s[0], main.e[0]])];
+  const dates = ivs.map(iv => `<tr><th scope="row">${iv.y}</th><td>${fmtIv(iv)}${approx}</td></tr>`).join("");
+  const src = e.src?.length ? `<p class="src">Sources: ${e.src.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(new URL(u).hostname.replace(/^www\./, ""))}</a>`).join(", ")}</p>` : "";
+  const body = `<section><h2>When is ${esc(e.n)} ${main.y}?</h2>
+<table class="dates"><tbody>${dates}</tbody></table>
+<p>${esc(e.n)} takes place in ${esc(place)} (${esc(rn)}). ${e.a ? `The ${main.y} dates are an estimate based on past years or the lunar or Islamic calendar; check the organiser's announcement before you book. ` : e.d ? "It is held on the same dates every year. " : ""}</p>
+<p>${esc(e.x)}</p>${src}</section>
+${hol.length ? `<section><h2>Public holidays around the same time</h2><p>Expect busier transport and accommodation, and some closures, around these ${esc(c.n)} holidays:</p><ul class="evs">${sortIv(hol).map(li).join("")}</ul></section>` : ""}
+${same.length ? `<section><h2>Also on in ${esc(c.n)} at the same time</h2><ul class="evs">${sortIv(same).map(li).join("")}</ul></section>` : ""}
+${region.length ? `<section><h2>Nearby in ${esc(rn)}</h2><p>Festivals and events in neighbouring countries during the same dates, if you want to combine trips:</p><ul class="evs">${sortIv(region).map(li).join("")}</ul></section>` : ""}
+${sights.length ? `<section><h2>Top sights in ${esc(e.p ? E.prefName[e.p] : c.n)}</h2><ul class="tags">${sights.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}
+${ex.length ? `<section><h2>Experiences all year round</h2><ul class="tags">${ex.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>` : ""}
+<section><h2>Plan your trip</h2><ul>
+<li><a href="../c/${code}.html">${esc(c.n)} travel calendar: festivals and holidays month by month</a></li>
+${months.map(m => `<li><a href="../m/${m}.html">Where to travel in ${EN_MONTHS[m - 1]}</a></li>`).join("\n")}
+<li><a href="../?c=${e.c}&amp;m=${main.s[0]}">Open ${esc(c.n)} in the interactive calendar</a></li>
+<li><a href="./">All festival and event guides</a></li>
+</ul></section>`;
+  const path = `en/e/${bySlugIdx.get(i)}.html`;
+  const desc = (() => { const h = `${e.n} ${main.y} dates: ${fmtIv(main).replace(/, \d{4}/g, "")}${approx} in ${place}. `; const rest = e.x.length + h.length <= 150 ? e.x : e.x.slice(0, Math.max(0, 147 - h.length)).replace(/\s+\S*$/, "") + "…"; return (h + rest).slice(0, 152); })();
+  const ld = e.a ? null : { "@context": "https://schema.org", "@type": "Event", name: `${e.n} ${main.y}`, description: e.x, startDate: isoDay(main.y, main.s), endDate: isoDay(main.cross ? main.y + 1 : main.y, main.e), eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", eventStatus: "https://schema.org/EventScheduled", location: { "@type": "Place", name: place, address: { "@type": "PostalAddress", addressRegion: e.p ? E.prefName[e.p] : undefined, addressCountry: e.c.length === 2 ? e.c : undefined } } };
+  return pageEn({
+    path, zh: `c/${code}.html`,
+    title: `${e.n} ${main.y}: Dates & Travel Guide | ${SITE_NAME_EN}`,
+    desc, h1: `${e.n} ${main.y}`,
+    lead: `${TYPE_EN[e.t]} in ${place}: ${fmtIv(main)}${approx}.`,
+    crumbs: [[SITE_NAME_EN, "en/"], ["Festivals & events", "en/e/"], [e.n, path]],
+    body, ld,
+  });
+}
+
+function eventIndexEn(E, list) {
+  const byRegion = E.regions.map(r => {
+    const items = list.filter(it => E.countries[E.evs[it.i].c].r === r.k);
+    if (!items.length) return "";
+    return `<section><h2 id="r-${r.k}">${esc(r.n)}</h2><ul>${items.map(it => { const e = E.evs[it.i], iv = interval(e, EV_YEAR); return `<li><a href="${it.slug}.html">${esc(e.n)}</a> <small>${esc(E.countries[e.c].n)} · ${iv ? fmtIv(iv).replace(/, \d{4}/g, "") : ""}${e.a ? " (approx.)" : ""}</small></li>`; }).join("")}</ul></section>`;
+  }).join("\n");
+  return pageEn({
+    path: "en/e/", zh: "",
+    title: `Festival & Event Guides ${EV_YEAR}: Dates Around the World | ${SITE_NAME_EN}`,
+    desc: `Dates and travel guides for ${list.length} of the world's biggest festivals, carnivals and sports events in ${EV_YEAR}, with public holidays and nearby events.`,
+    h1: `Festival & event guides ${EV_YEAR}`,
+    lead: `${list.length} major festivals and sports events, with ${EV_YEAR} dates, nearby public holidays and what else is on.`,
+    crumbs: [[SITE_NAME_EN, "en/"], ["Festivals & events", "en/e/"]],
+    body: byRegion,
+  });
 }
 
 // 由中文主頁產生 en/index.html：換成英文文字、資源路徑加上 ../，資料路徑由 data-base 指回根目錄
@@ -639,12 +756,14 @@ export function build() {
   files["about.html"] = aboutPage(D);
   files["contact.html"] = contactPage();
   const E = englishData(D);
+  const EP = eventPagesEn(D, E);
+  Object.assign(files, EP.files);
   for (const code of Object.keys(D.countries)) files[`en/c/${code.toLowerCase()}.html`] = countryPageEn(E, code);
   for (const m of MONTHS) files[`en/m/${m}.html`] = monthPageEn(E, m);
   files["en/about.html"] = aboutPageEn(D);
   files["en/contact.html"] = contactPageEn();
   files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html",
-    "en/", "en/about.html", "en/contact.html", ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
+    "en/", "en/about.html", "en/contact.html", ...EP.paths, ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
   const index = readFileSync(join(root, "index.html"), "utf8");
   const re = /(<!-- seo:links -->)[\s\S]*?(<!-- \/seo:links -->)/;
   if (!re.test(index)) throw new Error("index.html 缺少 <!-- seo:links --> 標記");
@@ -666,7 +785,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   rmSync(join(root, "c"), { recursive: true, force: true });
   rmSync(join(root, "m"), { recursive: true, force: true });
   rmSync(join(root, "en"), { recursive: true, force: true });
-  for (const d of ["c", "m", "en", "en/c", "en/m"]) mkdirSync(join(root, d));
+  for (const d of ["c", "m", "en", "en/c", "en/m", "en/e"]) mkdirSync(join(root, d));
   for (const [p, s] of Object.entries(files)) writeFileSync(join(root, p), s);
   console.log(`已產生 ${Object.keys(files).length} 個檔案`);
 }
