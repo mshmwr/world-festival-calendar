@@ -134,3 +134,5 @@ footer .legal button.report{font:inherit;font-weight:600;color:var(--accent);bac
 .report-dlg .rp-btns .rp-send{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
 .report-dlg .rp-btns .rp-send:disabled{opacity:.6;cursor:wait}
 .lang{float:right;margin:0;font-size:13px}.lang a{padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none}
+/* iPhone Safari 遇到字級小於 16px 的輸入框會自動放大畫面；觸控裝置與窄螢幕一律用 16px（不鎖縮放，使用者仍可手動放大） */
+@media (max-width:900px),(pointer:coarse){input,select,textarea,.report-dlg input,.report-dlg select,.report-dlg textarea{font-size:16px}}

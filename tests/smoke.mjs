@@ -157,6 +157,12 @@ check("回報表單：開啟時帶入目前國家、內容太短會提示、送�
 const mob = await browser.newPage({ viewport: { width: 390, height: 900 } });
 await mob.goto(page_url + "m/7.html");
 check("月份頁手機版無橫向捲動", await mob.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+// iPhone 會在聚焦字級小於 16px 的輸入框時放大畫面
+await rf.setViewportSize({ width: 390, height: 900 });
+check("手機版回報表單輸入框字級至少 16px（iPhone 不會自動放大）", await rf.evaluate(() => [...document.querySelectorAll(".report-dlg input:not([name=website]), .report-dlg select, .report-dlg textarea")].every(el => parseFloat(getComputedStyle(el).fontSize) >= 16)));
+const mobMain = await browser.newPage({ viewport: { width: 390, height: 900 } });
+await mobMain.goto(page_url);
+check("手機版主頁搜尋框字級至少 16px", await mobMain.evaluate(() => ["#q", "#jpq"].every(s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize) >= 16)));
 await mob.evaluate(() => scrollTo(0, document.querySelector("#c-fr").getBoundingClientRect().top + scrollY - 60));
 await mob.waitForTimeout(150);
 check("手機版：預設向右折疊，列出全部大項目的名稱、目前區域標色，內文不被蓋住", await mob.evaluate(() => {
