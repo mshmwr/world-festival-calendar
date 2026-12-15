@@ -2,7 +2,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname, normalize } from "node:path";
 import { build, SITE, SUPPORT_URL } from "../scripts/build-pages.mjs";
-import { withAds, affLink } from "../js/site-config.js";
+import { withAds, affLink, SITE_CONFIG } from "../js/site-config.js";
 
 const root = new URL("..", import.meta.url).pathname;
 let failed = 0;
@@ -61,6 +61,8 @@ for (const [p, csp] of [["index.html"], ["m/1.html"]].map(([p]) => [p, files[p].
   const on = withAds(csp, true);
   if ((p === "index.html" && withAds(on, false) !== withAds(csp, false)) || withAds(on, true) !== on || !on.includes("pagead2.googlesyndication.com") || !/frame-src [^;]*doubleclick/.test(on)) fail("site-config.js", `廣告 CSP 切換結果不正確：${on}`);
 }
+{ const k = "https://www.kkday.com/zh-tw/product/2257?a=1&b=2", l = affLink(k);
+  if (!l.sponsored || !l.href.startsWith(SITE_CONFIG.affiliate["kkday.com"] + "?u=") || new URL(l.href).searchParams.get("u") !== k) fail("site-config.js", `KKday 聯盟連結格式不正確：${l.href}`); }
 if (affLink("not a url").href !== "not a url" || affLink("https://www.liontravel.com/x").sponsored) fail("site-config.js", "非聯盟網域的連結不應被修改");
 if (failed) { console.log(`\n${failed} 項靜態頁面檢查未通過`); process.exit(1); }
 console.log(`PASS 靜態頁面：${pages.length} 頁、sitemap ${locs.length} 個網址，內容為最新`);

@@ -12,25 +12,29 @@ export const SITE_CONFIG = {
   adsense: "ca-pub-5782421020035365",
   // Google Analytics 4 評估 ID，例如 "G-ABC123XYZ"；空白就不載入
   ga: "G-2N38R93PEQ",
-  // 聯盟行銷：網域 → 追蹤參數名稱與你的聯盟 ID。填了 id 的網域，推薦來源連結會自動加上追蹤參數並標示為贊助連結。
+  // Travelpayouts Drive 腳本網址；只載入首頁，只在需要通過 Travelpayouts 網站驗證時填入。空白就不載入
+  // （Drive 會攔截點擊、可能跳出背景視窗，並把頁面內容傳到 Travelpayouts，平常保持空白）
+  // 驗證用的值："https://tp-em.com/NjE4MTkw.js?t=618190"
+  tpDrive: "",
+  // 聯盟行銷：網域 → Travelpayouts 短連結。符合網域的推薦來源連結會改成「短連結?u=原網址」，
+  // 由 Travelpayouts 轉址到同一頁並記錄佣金，同時標示為贊助連結。空白就不轉換
   affiliate: {
-    "kkday.com": { param: "cid", id: "" },
-    "klook.com": { param: "aid", id: "" },
+    "kkday.com": "https://kkday.tpx.lu/cVT6KRHo",
+    "klook.com": "https://klook.tpx.lu/cfmlTlgC",
   },
 };
 
-const AFF = Object.entries(SITE_CONFIG.affiliate).filter(([, a]) => a.id);
+const AFF = Object.entries(SITE_CONFIG.affiliate).filter(([, link]) => link);
 export const HAS_AFFILIATE = AFF.length > 0;
 
-// 回傳 { href, sponsored }：符合聯盟網域時加上追蹤參數
+// 回傳 { href, sponsored }：符合聯盟網域時改走 Travelpayouts 短連結（u 參數帶原網址，轉址後回到同一頁）
 export function affLink(url) {
   let u;
   try { u = new URL(url); } catch { return { href: url, sponsored: false }; }
   const host = u.hostname.replace(/^www\./, "");
   const hit = AFF.find(([d]) => host === d || host.endsWith("." + d));
   if (!hit) return { href: url, sponsored: false };
-  u.searchParams.set(hit[1].param, hit[1].id);
-  return { href: u.toString(), sponsored: true };
+  return { href: `${hit[1]}?u=${encodeURIComponent(url)}`, sponsored: true };
 }
 
 export const AFFILIATE_NOTE = "部分行程連結為聯盟行銷連結，透過連結預訂時本站可能獲得佣金，不會影響你的價格，也不影響推薦星等。";
@@ -72,6 +76,15 @@ export function cspFor(csp) {
   base.splice(i < 0 ? base.length : i, 0, ["connect-src", "'self'", ...extra].join(" "));
   return withGa(withAds(base.join("; ")));
 }
+// Travelpayouts Drive 需要的來源（只用在首頁）
+export const TP_CSP = {
+  // 主程式以 //tp-em.com 載入；不寫協定才能同時符合正式站（https）與本機測試（http）
+  "script-src": ["tp-em.com"],
+  "connect-src": ["https://tp-em.com"],
+};
+export const withTp = (csp, on = !!SITE_CONFIG.tpDrive) => withGroup(csp, TP_CSP, on);
+// 外部載入（CSP 不允許行內腳本），效果和 Travelpayouts 給的行內版本相同
+export const tpScript = () => SITE_CONFIG.tpDrive ? `<script async src="${SITE_CONFIG.tpDrive}" data-cmp-ab="2"></script>` : "";
 // GA：外部檔案 js/ga.js 讀取 data-id 後初始化，不用行內腳本（CSP 不必放寬 'unsafe-inline'）
 export const gaScript = (up = "") => SITE_CONFIG.ga
   ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(SITE_CONFIG.ga)}"></script><script src="${up}js/ga.js" data-id="${SITE_CONFIG.ga}"></script>` : "";
