@@ -23,6 +23,8 @@ const root = new URL("..", import.meta.url).pathname;
 const read = f => JSON.parse(readFileSync(join(root, "data", f), "utf8"));
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// 全年體驗的實用提示（附來源連結）
+const tipsHTML = (tips, zh) => tips ? `<section><h2>${zh ? "實用提示" : "Tips"}</h2><ul>${Object.entries(tips).map(([n, o]) => `<li><b>${esc(n)}</b>${zh ? "：" : ": "}${esc(o.x)} ${o.src.map((u, i) => `<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${zh ? "來源" : "Source"}${o.src.length > 1 ? i + 1 : ""}</a>`).join(" ")}</li>`).join("")}</ul></section>` : "";
 const stars = n => "★".repeat(n) + "☆".repeat(3 - n);
 // 說明文字：開頭 + 盡量多的熱門項目（整項放入，不切斷）+ 結尾，總長不超過 max
 function fit(head, items, tail, max = 110) {
@@ -184,7 +186,7 @@ ${monthNav("../")}
 <section><h2>${esc(c.n)}每月推薦景點與行程</h2><ol class="tl">${picksHTML}</ol></section>
 <section><h2>${esc(c.n)}節日、祭典與旅遊季節（${YEAR} 年）</h2>${evHTML}</section>
 ${futureHTML(D, code)}
-${list("熱門景點", c.s)}${list("自然景色", c.nat)}${list("全年體驗", c.ex)}${prefEx(D, code, "zh")}${wh}${prefs}
+${list("熱門景點", c.s)}${list("自然景色", c.nat)}${list("全年體驗", c.ex)}${tipsHTML(c.tips, true)}${prefEx(D, code, "zh")}${wh}${prefs}
 ${regionNav(D, "../", code)}`;
   return page({
     path: `c/${code.toLowerCase()}.html`, en: `en/c/${code.toLowerCase()}.html`,
@@ -400,7 +402,7 @@ function englishData(D) {
   const tr = s => (s && EN[s]) || s;
   const E = structuredClone(D);
   E.regions.forEach(r => { r.n = tr(r.n); });
-  for (const c of Object.values(E.countries)) { c.n = tr(c.n); c.s = c.s.map(tr); c.nat = (c.nat || []).map(tr); c.ex = (c.ex || []).map(tr); c.wh = (c.wh || []).map(([n, k]) => [tr(n), k]); }
+  for (const c of Object.values(E.countries)) { c.n = tr(c.n); c.s = c.s.map(tr); c.nat = (c.nat || []).map(tr); c.ex = (c.ex || []).map(tr); if (c.tips) c.tips = Object.fromEntries(Object.entries(c.tips).map(([k, o]) => [tr(k), { ...o, x: tr(o.x) }])); c.wh = (c.wh || []).map(([n, k]) => [tr(n), k]); }
   E.evs.forEach(e => { e.n = tr(e.n); e.x = tr(e.x); });
   E.japan.areas.forEach(a => { a.n = tr(a.n); });
   E.japan.prefectures.forEach(p => { p.n = tr(p.n); p.ex = (p.ex || []).map(tr); });
@@ -504,7 +506,7 @@ function countryPageEn(E, code) {
 ${monthNavEn("../../")}
 <section><h2>${esc(c.n)} events by month (${YEAR})</h2>${byMonth ? `<ol class="tl">${byMonth}</ol>` : "<p>No events listed yet.</p>"}</section>
 ${futHTML}
-${list("Top sights", c.s)}${list("Nature", c.nat)}${list("Experiences all year round", c.ex)}${prefEx(E, code, "en")}${wh}${prefs}
+${list("Top sights", c.s)}${list("Nature", c.nat)}${list("Experiences all year round", c.ex)}${tipsHTML(c.tips, false)}${prefEx(E, code, "en")}${wh}${prefs}
 <p>Month-by-month trip picks rated by Taiwanese tour operators are available on the <a href="../../c/${lc}.html" hreflang="zh-Hant">Chinese version of this page</a>.</p>
 ${regionNavEn(E, "../../", code)}`;
   return pageEn({

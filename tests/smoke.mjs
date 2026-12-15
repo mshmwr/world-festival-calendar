@@ -38,6 +38,12 @@ check("國家按鈕有活動數說明", (await p.textContent("#crow .lab")).incl
 for (const tab of ["s", "nat", "wh", "ex", "ev"]) await p.click(`[data-tab="${tab}"]`);
 await p.click('[data-tab="ex"]');
 check("日本有全年體驗分頁", await p.evaluate(() => document.querySelectorAll("#side ul.ex li").length > 3));
+await p.click('.chip[data-r="WE"]');
+await p.click('#crow .chip[data-c="GB"]');
+await p.click('[data-tab="ex"]');
+check("英國全年體驗顯示實用提示", (await p.textContent("#side .ex-tips")).includes("TodayTix"));
+await p.click('.chip[data-r="NEA"]');
+await p.click('#crow .chip[data-c="JP"]');
 await p.click('[data-tab="ev"]');
 
 check("日本 11 月推薦分頁有星等與來源", await p.evaluate(() => { Object.assign(app.st, { y: 2026, m: 10, tab: "pk" }); app.render();

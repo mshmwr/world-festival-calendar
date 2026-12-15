@@ -20,6 +20,7 @@ function applyEnglish(d) {
   d.regions.regions.forEach(r => { r.n = tr(r.n); });
   for (const c of Object.values(d.countries.countries)) {
     c.n = tr(c.n); c.s = trList(c.s); c.nat = trList(c.nat); c.ex = trList(c.ex); c.warn = tr(c.warn);
+    if (c.tips) c.tips = Object.fromEntries(Object.entries(c.tips).map(([k, o]) => [tr(k), { ...o, x: tr(o.x) }]));
     if (c.wh) c.wh = c.wh.map(([n, k]) => [tr(n), k]);
   }
   for (const k of Object.keys(d.countries.whNote)) d.countries.whNote[k] = tr(d.countries.whNote[k]);

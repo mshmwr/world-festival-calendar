@@ -31,6 +31,8 @@ const ISO_CODE = {};
 for (const [code, c] of Object.entries(COUNTRIES)) if (c.iso) ISO_CODE[c.iso] = code;
 
 // 把使用者輸入的文字放進 HTML 前先跳脫
+// 全年體驗的實用提示
+const tipList = tips => tips ? `<ul class="ex-tips">${Object.entries(tips).map(([n, o]) => `<li>💡 <b>${esc(n)}</b>${LANG === "en" ? ": " : "："}${esc(o.x)}</li>`).join("")}</ul>` : "";
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
 // ---------- 日期展開 ----------
@@ -361,7 +363,7 @@ function renderSide(){
       ${tab === "ev" ? (yearEvs.length ? Array.from({length: 12}, (_, i) => group(`cev:${i}`, t("month", i + 1), yearEvs.filter(x => x.s.getMonth() === i), { showCountry: false, open: i === st.m })).join("") : `<p class="empty">${t("emptyYear")}</p>`) : ""}
       ${tab === "s" ? tagList(c.s) : ""}
       ${tab === "nat" ? tagList(c.nat || [], "nat") : ""}
-      ${tab === "ex" ? `${tagList(c.ex, "ex")}<p class="wh-legend">${t("exLegend")}</p>` : ""}
+      ${tab === "ex" ? `${tagList(c.ex, "ex")}${tipList(c.tips)}<p class="wh-legend">${t("exLegend")}</p>` : ""}
       ${tab === "wh" ? (c.wh && c.wh.length ? `${tagList(c.wh, "wh", ([n, k]) => `<span class="wk ${WK[k]}">${WN[k]}</span>${n}`)}<p class="wh-legend">${t("whLegend")}</p>` : `<p class="empty">${WH_NOTE[st.country] || t("noWh")}</p>`) : ""}
     </div>`;
   } else if (!st.day){

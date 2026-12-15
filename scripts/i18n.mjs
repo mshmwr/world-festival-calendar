@@ -20,7 +20,7 @@ export function collect() {
   J.areas.forEach(a => add(a.n, "jp-area"));
   J.prefectures.forEach(p => add(p.n, "jp-pref"));
   Object.values(P.sourceNames).forEach(v => add(v, "source"));
-  for (const [code, c] of Object.entries(C.countries)) { c.s.forEach(v => add(v, `sight:${code}`)); (c.nat || []).forEach(v => add(v, `nature:${code}`)); (c.ex || []).forEach(v => add(v, `experience:${code}`)); (c.wh || []).forEach(w => add(w[0], `heritage:${code}`)); add(c.warn, "warning"); }
+  for (const [code, c] of Object.entries(C.countries)) { c.s.forEach(v => add(v, `sight:${code}`)); (c.nat || []).forEach(v => add(v, `nature:${code}`)); (c.ex || []).forEach(v => add(v, `experience:${code}`)); (c.wh || []).forEach(w => add(w[0], `heritage:${code}`)); add(c.warn, "warning"); Object.values(c.tips || {}).forEach(o => add(o.x, `tip:${code}`)); }
   Object.values(C.whNote).forEach(v => add(v, "note"));
   E.forEach(e => add(e.n, `event-name:${e.c}`));
   J.national.forEach(e => add(e.n, "event-name:JP"));
