@@ -25,7 +25,7 @@
             "items": { "type": "array", "prefixItems": [{ "type": "string", "minLength": 1 }, { "enum": ["文", "自", "複"], "description": "文化、自然、複合" }], "minItems": 2, "maxItems": 2 }
           },
           "warn": { "type": "string", "description": "旅遊警示（選填）" },
-          "tips": { "type": "object", "description": "全年體驗的實用提示（選填）：鍵是 ex 裡的名稱，x 是提示，src 是查證來源", "additionalProperties": { "type": "object", "properties": { "x": { "type": "string", "minLength": 1 }, "src": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^https://" } } }, "required": ["x", "src"], "additionalProperties": false } }
+          "tips": { "type": "object", "description": "全年體驗的實用提示（選填）：鍵是 ex 裡的名稱（不屬於特定體驗的旅遊小技巧用 \"_\"），x 是提示，src 是查證來源", "additionalProperties": { "type": "object", "properties": { "x": { "type": "string", "minLength": 1 }, "src": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^https://" } } }, "required": ["x", "src"], "additionalProperties": false } }
         },
         "required": ["n", "r", "f", "s", "wh"],
         "anyOf": [{ "required": ["iso"] }, { "required": ["pin"] }],

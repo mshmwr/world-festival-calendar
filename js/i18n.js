@@ -57,6 +57,7 @@ const M = {
   areaTitle: [(a, n) => `${a}地方：${n} 個都道府縣`, (a, n) => `${a} region: ${n} prefectures`],
   choosePref: ["選擇都道府縣", "Choose a prefecture"],
   choosePrefHint: [m => `${m} 月有活動的縣市以深色標示`, m => `darker = has events in ${EN_MONTHS[m - 1]}`],
+  tipGeneral: ["旅遊小技巧", "Travel tip"],
   exLegend: ["一年四季都能參加的在地體驗；有固定期間的活動請看月曆。", "Local experiences available all year round; seasonal ones are in the calendar."],
   prefNoWh: ["此縣沒有登錄的世界遺產。", "No World Heritage sites in this prefecture."],
   allPrefs: ["全部縣市", "All prefectures"],

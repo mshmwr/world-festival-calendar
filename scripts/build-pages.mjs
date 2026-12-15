@@ -24,7 +24,7 @@ const read = f => JSON.parse(readFileSync(join(root, "data", f), "utf8"));
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // 全年體驗的實用提示（附來源連結）
-const tipsHTML = (tips, zh) => tips ? `<section><h2>${zh ? "實用提示" : "Tips"}</h2><ul>${Object.entries(tips).map(([n, o]) => `<li><b>${esc(n)}</b>${zh ? "：" : ": "}${esc(o.x)} ${o.src.map((u, i) => `<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${zh ? "來源" : "Source"}${o.src.length > 1 ? i + 1 : ""}</a>`).join(" ")}</li>`).join("")}</ul></section>` : "";
+const tipsHTML = (tips, zh) => tips ? `<section><h2>${zh ? "實用提示" : "Tips"}</h2><ul>${Object.entries(tips).map(([n, o]) => `<li><b>${esc(n === "_" ? (zh ? "旅遊小技巧" : "Travel tip") : n)}</b>${zh ? "：" : ": "}${esc(o.x)} ${o.src.map((u, i) => `<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${zh ? "來源" : "Source"}${o.src.length > 1 ? i + 1 : ""}</a>`).join(" ")}</li>`).join("")}</ul></section>` : "";
 const stars = n => "★".repeat(n) + "☆".repeat(3 - n);
 // 說明文字：開頭 + 盡量多的熱門項目（整項放入，不切斷）+ 結尾，總長不超過 max
 function fit(head, items, tail, max = 110) {

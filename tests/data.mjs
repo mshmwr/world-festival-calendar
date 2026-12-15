@@ -37,7 +37,7 @@ for (const [code, c] of Object.entries(countries)) {
   if (!regionKeys.has(c.r)) fail(w, `區域 ${c.r} 不存在`);
   if (c.iso && isoRegion[c.iso] !== c.r) fail(w, `地圖碼 ${c.iso} 在 regionOf 屬於 ${isoRegion[c.iso] || "（沒有）"}，和 r=${c.r} 不一致`);
   if (!c.wh.length && !whNote[code]) fail(w, "沒有世界遺產時請在 whNote 加說明");
-  for (const k of Object.keys(c.tips || {})) if (!(c.ex || []).includes(k)) fail(w, `tips 的「${k}」不在全年體驗 ex 裡`);
+  for (const k of Object.keys(c.tips || {})) if (k !== "_" && !(c.ex || []).includes(k)) fail(w, `tips 的「${k}」不在全年體驗 ex 裡`);
 }
 // 未來屆次：國家要存在；年份進入行事曆範圍後應移到 events.json
 const appYears = JSON.parse(readFileSync(new URL("../js/app.js", import.meta.url), "utf8").match(/const YEARS = (\[[^\]]*\])/)[1]);
