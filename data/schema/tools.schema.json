@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "旅遊實用工具：不屬於單一國家的網站與 App（tools.html）",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "n": { "type": "string", "minLength": 1, "description": "工具名稱（原文，不翻譯）" },
+          "u": { "type": "string", "pattern": "^https://", "description": "官網網址" },
+          "c": { "type": "string", "minLength": 1, "description": "分類，例如「遠距工作・長住」；同分類的工具排在一起" },
+          "x": { "type": "string", "minLength": 1, "description": "一句用途說明，只寫來源查得到的事實" },
+          "src": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^https://" }, "description": "查證來源" }
+        },
+        "required": ["n", "u", "c", "x", "src"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["$schema", "tools"],
+  "additionalProperties": false
+}

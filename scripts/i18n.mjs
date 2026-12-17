@@ -31,6 +31,7 @@ export function collect() {
   J.national.forEach(e => add(e.x, "event-desc:JP"));
   J.prefectures.forEach(p => p.ev.forEach(e => add(e.x, `event-desc:JP-${p.n}`)));
   F.forEach(f => add(f.x, `event-desc:${f.c}`));
+  read("tools.json").tools.forEach(t => { add(t.c, "tool-cat"); add(t.x, "tool"); });
   return out;
 }
 export const loadEn = () => JSON.parse(readFileSync(EN_FILE, "utf8"));

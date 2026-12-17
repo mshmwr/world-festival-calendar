@@ -7,7 +7,7 @@ const errors = [];
 const fail = (where, msg) => errors.push(`${where}：${msg}`);
 
 // 1. 結構
-const files = { regions: "regions.json", countries: "countries.json", events: "events.json", japan: "japan.json", picks: "picks.json", future: "future.json" };
+const files = { regions: "regions.json", countries: "countries.json", events: "events.json", japan: "japan.json", picks: "picks.json", future: "future.json", tools: "tools.json" };
 const data = {};
 for (const [k, f] of Object.entries(files)) {
   data[k] = read(f);

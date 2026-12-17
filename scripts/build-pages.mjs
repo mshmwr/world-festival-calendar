@@ -11,7 +11,7 @@ export const SITE_NAME = "環球節慶行事曆";
 import { SITE_CONFIG, HAS_AFFILIATE, AFFILIATE_NOTE, affLink, cspFor, adsenseScript, gaScript, withTp, tpScript } from "../js/site-config.js";
 export const SUPPORT_URL = SITE_CONFIG.support;
 const supportHTML = (up = "") => (SUPPORT_URL ? `<div class="support"><p>這個行事曆免費使用。如果它幫你排好了旅行，歡迎請我喝杯咖啡，支持資料持續更新。</p><a class="kofi" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ 在 Ko-fi 請我喝杯咖啡</a></div>` : "")
-  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 回報錯誤或建議</button>　` : ""}${HAS_AFFILIATE ? AFFILIATE_NOTE + " " : ""}<a href="${up}about.html">關於本站</a>　<a href="${up}contact.html">聯絡我們</a>　<a href="${up}privacy.html">隱私權政策</a></p>`
+  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 回報錯誤或建議</button>　` : ""}${HAS_AFFILIATE ? AFFILIATE_NOTE + " " : ""}<a href="${up}tools.html">旅遊實用工具</a>　<a href="${up}about.html">關於本站</a>　<a href="${up}contact.html">聯絡我們</a>　<a href="${up}privacy.html">隱私權政策</a></p>`
   + (SITE_CONFIG.reportEndpoint ? `<script src="${up}js/report.js" defer></script>` : "");
 const PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'";
 const YEAR = 2027; // 靜態頁的節慶日期以這一年為準，沒有這一年的資料就用前一年
@@ -328,6 +328,33 @@ function aboutPage(D) {
     h1: "關於本站", lead: `一個月曆看 ${nC} 國的節日、祭典與旅遊季節。`, crumbs: [[SITE_NAME, ""], ["關於本站", "about.html"]], body,
   });
 }
+// 旅遊實用工具（data/tools.json）：依分類列出，網址符合聯盟網域時走聯盟連結
+function toolsBody(tools, zh, tr = s => s) {
+  const cats = [...new Set(tools.map(t => t.c))];
+  return cats.map(c => `<section><h2>${esc(tr(c))}</h2><ul>${tools.filter(t => t.c === c).map(t => {
+    const l = affLink(t.u);
+    return `<li><b><a href="${esc(l.href)}" rel="noopener${l.sponsored ? " sponsored" : ""}" target="_blank">${esc(t.n)}</a></b>${zh ? "：" : ": "}${esc(tr(t.x))} <small>${t.src.map((u, i) => `<a href="${esc(u)}" rel="nofollow noopener" target="_blank">${zh ? "來源" : "Source"}${t.src.length > 1 ? i + 1 : ""}</a>`).join(" ")}</small></li>`;
+  }).join("")}</ul></section>`).join("\n");
+}
+function toolsPage() {
+  const { tools } = read("tools.json");
+  return page({
+    path: "tools.html", en: "en/tools.html", title: `旅遊實用工具｜${SITE_NAME}`,
+    desc: "排出國旅行好用的網站與 App：比較城市生活費與網速、挑選遠距工作或長住的城市等，每項都附查證來源。",
+    h1: "旅遊實用工具", lead: "不屬於單一國家、排旅行時好用的網站與 App。各國專屬的提示請看各國頁面的「實用提示」。",
+    crumbs: [[SITE_NAME, ""], ["旅遊實用工具", "tools.html"]], body: toolsBody(tools, true),
+  });
+}
+function toolsPageEn() {
+  const { tools } = read("tools.json");
+  const EN = JSON.parse(readFileSync(join(root, "data", "i18n", "en.json"), "utf8"));
+  return pageEn({
+    path: "en/tools.html", zh: "tools.html", title: `Travel tools | ${SITE_NAME_EN}`,
+    desc: "Handy websites and apps for planning a trip abroad, such as comparing cities by cost of living and internet speed for remote work, each with sources.",
+    h1: "Travel tools", lead: "Handy websites and apps that aren't tied to one country. Country-specific advice is under Tips on each country page.",
+    crumbs: [[SITE_NAME_EN, "en/"], ["Travel tools", "en/tools.html"]], body: toolsBody(tools, false, s => EN[s] || s),
+  });
+}
 function contactPage() {
   const body = `<section><h2>聯絡方式</h2>${contactWays(true)}</section>
 <section><h2>常見的聯絡事項</h2>
@@ -413,7 +440,7 @@ function englishData(D) {
 }
 
 const supportHTMLEn = (up = "") => (SUPPORT_URL ? `<div class="support"><p>This calendar is free to use. If it helped you plan a trip, you can buy me a coffee to keep the data up to date.</p><a class="kofi" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ Buy me a coffee on Ko-fi</a></div>` : "")
-  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 Report a problem</button>　` : ""}<a href="${up}en/about.html">About</a>　<a href="${up}en/contact.html">Contact</a>　<a href="${up}privacy.html" hreflang="zh-Hant">Privacy policy (Chinese)</a></p>`
+  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 Report a problem</button>　` : ""}<a href="${up}en/tools.html">Travel tools</a>　<a href="${up}en/about.html">About</a>　<a href="${up}en/contact.html">Contact</a>　<a href="${up}privacy.html" hreflang="zh-Hant">Privacy policy (Chinese)</a></p>`
   + (SITE_CONFIG.reportEndpoint ? `<script src="${up}js/report.js" defer></script>` : "");
 
 function pageEn({ path, zh, title, desc, h1, lead, crumbs, body, ld }) {
@@ -764,8 +791,10 @@ export function build() {
   for (const m of MONTHS) files[`en/m/${m}.html`] = monthPageEn(E, m);
   files["en/about.html"] = aboutPageEn(D);
   files["en/contact.html"] = contactPageEn();
-  files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html",
-    "en/", "en/about.html", "en/contact.html", ...EP.paths, ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
+  files["tools.html"] = toolsPage();
+  files["en/tools.html"] = toolsPageEn();
+  files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html", "tools.html",
+    "en/", "en/about.html", "en/contact.html", "en/tools.html", ...EP.paths, ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
   const index = readFileSync(join(root, "index.html"), "utf8");
   const re = /(<!-- seo:links -->)[\s\S]*?(<!-- \/seo:links -->)/;
   if (!re.test(index)) throw new Error("index.html 缺少 <!-- seo:links --> 標記");
