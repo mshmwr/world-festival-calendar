@@ -260,6 +260,10 @@
       "MC": [
         {"n":"蒙地卡羅與摩納哥王宮","pop":1,"x":"1 月是淡季，摩納哥有蒙地卡羅拉力賽和國際馬戲節。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]},
         {"n":"蒙地卡羅國際馬戲節","pop":1,"x":"世界最重要的馬戲比賽，2027 年 1/22～1/31。","src":["https://www.visitmonaco.com/en/22107"]}
+      ],
+      "CL": [
+        {"n":"百內國家公園健行","pop":2,"x":"南半球夏季是巴塔哥尼亞旺季，山屋要提早好幾個月訂；台灣旅行社的智利團常把百內、阿塔卡馬、復活節島排在同一趟。","src":["https://www.galilee.com.tw/Page/TravelGroup_Pic/ca1c78347f1a44ccc2df5fca4f4133e6.pdf","https://helpcenter.lastorres.com/en/help-center-las-torres-patagonia/best-times-of-year-to-visit"]},
+        {"n":"千元劇場藝術節（Teatro a Mil）","pop":1,"x":"2027 年 1/3～1/24，聖地牙哥與各地的國際表演藝術節。","src":["https://www.emol.com/noticias/Espectaculos/2026/10/08/1213633/teatro-a-mil-2027.html"]}
       ]
     },
     "2": {
@@ -508,6 +512,10 @@
       ],
       "MC": [
         {"n":"蒙地卡羅與摩納哥王宮","pop":2,"x":"2 月芒通檸檬節同期，南法團常把摩納哥、芒通排在同一天。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"拉帕努伊塔帕蒂節（Tapati）","pop":2,"x":"復活節島一年一度的傳統祭典，2027 年預計 1/30～2/12。","src":["https://imaginarapanui.com/en/tapati-2027-dates-schedule-activities-rapa-nui-festival/"]},
+        {"n":"維尼亞德爾馬國際歌曲節","pop":1,"x":"2027 年 2/22～2/27 在維尼亞德爾馬舉行。","src":["https://www.biobiochile.cl/noticias/espectaculos-y-tv/tv/2026/06/17/anuncian-fechas-de-vina-del-mar-2027-revelan-cuando-sera-la-gala-y-el-festival.shtml"]}
       ]
     },
     "3": {
@@ -738,6 +746,10 @@
       ],
       "MC": [
         {"n":"蒙地卡羅與摩納哥王宮","pop":2,"x":"3 月春天開始，蔚藍海岸遊客還不多，南法團多半排摩納哥半天。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"火地島國王企鵝保護區","pop":2,"x":"10～5 月開放，只有導覽參觀，要先上官網預約。","src":["https://www.pinguinorey.com/visita-pinguino-rey/"]},
+        {"n":"智利 Lollapalooza","pop":1,"x":"2027 年 3/12～3/14 在聖地牙哥歐希金斯公園舉行。","src":["https://chile.travel/en/events/lollapalooza-2027/"]}
       ]
     },
     "4": {
@@ -964,6 +976,9 @@
       "MC": [
         {"n":"蒙地卡羅網球大師賽","pop":1,"x":"紅土季開端的 ATP 大師賽，球場面海，約 4 月上中旬。","src":["https://www.visitmonaco.com/en/22107"]},
         {"n":"蒙地卡羅與摩納哥王宮","pop":2,"x":"4 月南法春季團開始增加，摩納哥常和尼斯、埃茲排在同一天。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"百內國家公園秋季","pop":1,"x":"4 月是百內健行季尾聲，較冷但人比夏季少。","src":["https://helpcenter.lastorres.com/en/help-center-las-torres-patagonia/best-times-of-year-to-visit","https://www.lonelyplanet.com/articles/best-time-to-visit-chile"]}
       ]
     },
     "5": {
@@ -1188,6 +1203,9 @@
       ],
       "MC": [
         {"n":"蒙地卡羅與摩納哥王宮","pop":2,"x":"5 月坎城影展同月，蔚藍海岸遊客變多。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"阿塔卡馬沙漠與國王企鵝","pop":1,"x":"智利團常排月亮谷、塔蒂奧間歇泉；5 月是國王企鵝保護區當季最後開放的月份。","src":["https://www.galilee.com.tw/Page/TravelGroup_Pic/ca1c78347f1a44ccc2df5fca4f4133e6.pdf","https://www.pinguinorey.com/visita-pinguino-rey/"]}
       ]
     },
     "6": {
@@ -1404,6 +1422,9 @@
         {"n":"F1 摩納哥大獎賽","pop":2,"x":"2027 年 6/4～6/6，F1 最具代表性的街道賽，首次加入衝刺賽；看台和飯店常在一年前售完。","src":["https://www.montecarlosbm.com/en/editorial/schedule-monaco-grand-prix-2027","https://acm.mc/en/the-circuit-events-calendar-until-2031"]},
         {"n":"蒙地卡羅與摩納哥王宮","pop":3,"x":"6 月南法薰衣草團的旺季，多家旅行社都把摩納哥排進行程。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]},
         {"n":"南法薰衣草團順遊摩納哥","pop":3,"x":"6 月下旬起普羅旺斯薰衣草開花，南法團多半串連蔚藍海岸與摩納哥。","src":["https://www.colatour.com.tw/C10A_TourSell/C10A06_TourItinerary.aspx?PatternNo=84447","https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103"]}
+      ],
+      "CL": [
+        {"n":"聖地牙哥近郊滑雪季","pop":1,"x":"安地斯山滑雪場通常 6 月中旬開幕（2026 年是 6/19），實際依降雪而定。","src":["https://www.theclinic.cl/2026/05/22/cuenta-regresiva-para-la-temporada-de-nieve-2026-como-se-preparan-los-centros-de-esqui-y-los-detalles-en-torno-a-sus-aperturas/","https://www.gochile.cl/es/articulos/cuando-abren-los-centros-de-ski-en-santiago-en-invierno.htm"]}
       ]
     },
     "7": {
@@ -1622,6 +1643,10 @@
       "MC": [
         {"n":"南法薰衣草團順遊摩納哥","pop":3,"x":"7 月是普羅旺斯薰衣草盛開期，南法團旺季，摩納哥常排半天。","src":["https://www.colatour.com.tw/C10A_TourSell/C10A06_TourItinerary.aspx?PatternNo=84447","https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331"]},
         {"n":"蒙地卡羅夏季海灘與夜生活","pop":2,"x":"拉爾沃托海灘、蒙地卡羅運動俱樂部夏季演出。","src":["https://tour.settour.com.tw/product/GFG0000029327","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"拉蒂拉納節","pop":1,"x":"北部沙漠小鎮為卡門聖母舉行的宗教慶典，7/16 是正日。","src":["https://chile.travel/?p=95159"]},
+        {"n":"聖地牙哥近郊滑雪季","pop":1,"x":"7 月是滑雪季中段。","src":["https://www.theclinic.cl/2026/05/22/cuenta-regresiva-para-la-temporada-de-nieve-2026-como-se-preparan-los-centros-de-esqui-y-los-detalles-en-torno-a-sus-aperturas/","https://www.gochile.cl/es/articulos/cuando-abren-los-centros-de-ski-en-santiago-en-invierno.htm"]}
       ]
     },
     "8": {
@@ -1829,6 +1854,9 @@
       ],
       "MC": [
         {"n":"蒙地卡羅與摩納哥王宮","pop":2,"x":"8 月歐洲暑假最高峰，摩納哥港擠滿遊艇與遊客，住宿最貴。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"聖地牙哥近郊滑雪季","pop":1,"x":"滑雪季通常營運到 9 月底，實際依降雪而定。","src":["https://www.theclinic.cl/2026/05/22/cuenta-regresiva-para-la-temporada-de-nieve-2026-como-se-preparan-los-centros-de-esqui-y-los-detalles-en-torno-a-sus-aperturas/","https://www.gochile.cl/es/articulos/cuando-abren-los-centros-de-ski-en-santiago-en-invierno.htm"]}
       ]
     },
     "9": {
@@ -2046,6 +2074,9 @@
       "MC": [
         {"n":"摩納哥遊艇展","pop":1,"x":"約 9 月下旬，全球頂級超級遊艇展。","src":["https://www.visitmonaco.com/en/22107"]},
         {"n":"蒙地卡羅與摩納哥王宮","pop":2,"x":"9 月暑假結束，南法秋季團開始，人潮比夏天少。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"國慶連假（Fiestas Patrias）","pop":1,"x":"9/18 獨立紀念日、9/19 陸軍榮耀日，2027 年 9/17～9/19 連放三天。","src":["https://www.officeholidays.com/countries/chile"]}
       ]
     },
     "10": {
@@ -2262,6 +2293,10 @@
       ],
       "MC": [
         {"n":"蒙地卡羅與摩納哥王宮","pop":2,"x":"10 月秋季南法團仍多，氣候溫和。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"火地島國王企鵝保護區","pop":2,"x":"10 月重新開放，只有導覽參觀，要先上官網預約。","src":["https://www.pinguinorey.com/visita-pinguino-rey/","https://www.pinguinorey.com/en/how-to-get-here/"]},
+        {"n":"瑪格達萊納島企鵝季","pop":1,"x":"麥哲倫企鵝上島繁殖的季節開始，從蓬塔阿雷納斯搭船前往。","src":["https://www.meteored.cl/noticias/ocio/vuelven-las-visitas-a-isla-magdalena-cuando-y-como-ver-pinguinos-en-magallanes-esta-primavera.html","https://chile.travel/blog/la-magica-isla-en-medio-de-la-patagonia-que-esta-repleta-de-pinguinos/"]}
       ]
     },
     "11": {
@@ -2552,6 +2587,9 @@
       "MC": [
         {"n":"摩納哥國慶日（11/19）","pop":1,"x":"王宮廣場有典禮，親王一家在陽台向民眾致意。","src":["https://www.visitmonaco.com/en/22107"]},
         {"n":"蒙地卡羅與摩納哥王宮","pop":1,"x":"11 月淡季，住宿價格較低。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"百內國家公園健行","pop":2,"x":"春季健行季，山屋陸續開放；12～2 月旺季前人較少。","src":["https://helpcenter.lastorres.com/en/help-center-las-torres-patagonia/best-times-of-year-to-visit","https://www.lonelyplanet.com/articles/best-time-to-visit-chile"]}
       ]
     },
     "12": {
@@ -2805,6 +2843,9 @@
       ],
       "MC": [
         {"n":"蒙地卡羅與摩納哥王宮","pop":1,"x":"12 月蒙地卡羅賭場廣場的聖誕燈飾與聖誕市集。","src":["https://www.travel4u.com.tw/en/group/itinerary/MXP1001/","https://tour.settour.com.tw/product/GFG0000015103","https://tour.settour.com.tw/product/GFG0000029327","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=232331","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/MXP1001"]}
+      ],
+      "CL": [
+        {"n":"巴塔哥尼亞夏季","pop":2,"x":"12～2 月是百內國家公園最熱門的季節，也正值瑪格達萊納島企鵝季；南美團多在這段期間出發。","src":["https://helpcenter.lastorres.com/en/help-center-las-torres-patagonia/best-times-of-year-to-visit","https://www.meteored.cl/noticias/ocio/vuelven-las-visitas-a-isla-magdalena-cuando-y-como-ver-pinguinos-en-magallanes-esta-primavera.html","https://travel.liontravel.com/category/zh-tw/centralsouthamerica/index"]}
       ]
     }
   }
