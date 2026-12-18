@@ -1,6 +1,0 @@
-{
-  "$schema": "./schema/tools.schema.json",
-  "tools": [
-    {"n":"Nomad List","u":"https://nomadlist.com/","c":"遠距工作・長住","x":"依網速、生活費、治安、天氣等指標比較全球上千個城市，可以依條件篩選，適合挑選遠距工作或長住一兩個月的城市。城市排名可免費瀏覽，付費會員主要是社群和聚會功能。","src":["https://www.makeuseof.com/what-is-nomad-list/","https://pilotplans.com/blog/nomad-list-review","https://wheretoemigrate.pages.dev/compare/alternatives-to-nomadlist"]}
-  ]
-}
