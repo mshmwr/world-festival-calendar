@@ -2,7 +2,7 @@
 
 60 多個國家的國定假日、祭典活動與最佳旅遊季節，附景點、自然景色與世界遺產；日本另有 47 都道府縣專區。
 
-線上版：https://mshmwr.github.io/world-festival-calendar/
+線上版：https://mshmwr.github.io/
 
 ## 功能
 
@@ -96,7 +96,7 @@ npm run dev        # 開啟 http://localhost:8000/
 
 主頁網址可以帶參數：`?c=JP` 開在日本、`?m=7` 開在 7 月（今年已過就開明年），可以一起用，例如 `?c=FR&m=7`。
 
-GitHub Pages 的專案網站不在網域根目錄，放 `robots.txt` 無效。要讓 Google 更快收錄，可到 Google Search Console 新增網址前綴資源 `https://mshmwr.github.io/world-festival-calendar/`，驗證後提交 `sitemap.xml`。根目錄的 `google0c6ad999e91924d9.html` 是 Search Console 的擁有權驗證檔，刪掉會失去驗證，請保留。
+網站在網域根目錄，`robots.txt`（在 mshmwr.github.io 儲存庫）指向 `https://mshmwr.github.io/sitemap.xml`。Google Search Console 請用網址前綴資源 `https://mshmwr.github.io/`，驗證後提交 `sitemap.xml`。根目錄的 `google0c6ad999e91924d9.html` 是 Search Console 的擁有權驗證檔，刪掉會失去驗證，請保留。
 
 ## 資訊安全
 
@@ -124,14 +124,15 @@ npm test
 
 ## 部署
 
-GitHub Pages 目前從 `gh-pages` 分支根目錄發佈，內容與 `main` 相同。更新網站時：
+網站放在使用者網站 [mshmwr/mshmwr.github.io](https://github.com/mshmwr/mshmwr.github.io) 的根目錄（https://mshmwr.github.io/），讓 AdSense 與搜尋引擎審查的網域首頁就是行事曆本身。本專案的 `gh-pages` 分支只放舊網址（`/world-festival-calendar/…`）的轉址頁。更新網站時：
 
 ```bash
+npm run build && npm test
 git push origin main
-git push origin main:gh-pages
+bash scripts/deploy.sh   # 複製公開檔案到 ../mshmwr.github.io 並推送，再重建 gh-pages 的轉址頁
 ```
 
-約一分鐘後生效。若想只維護 `main`，可到 repo 的 Settings → Pages 把來源改成 `main` 分支的 `/ (root)`，之後就不需要推 `gh-pages`。
+約一分鐘後生效。`ads.txt`、`robots.txt`、`apple-touch-icon.png` 只放在 mshmwr.github.io 儲存庫，部署不會覆蓋。
 
 ## 資料說明
 

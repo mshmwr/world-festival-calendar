@@ -71,7 +71,7 @@ npm run pending          # 產生 docs/pending-dates.md（完整清單）與 doc
 ```
 npm run build && npm test && npm run pending
 git add -A && git commit -m "Update confirmed event dates (YYYY-MM)"
-git push origin main && git push origin main:gh-pages
+git push origin main && bash scripts/deploy.sh
 ```
 
 測試全部通過才能推送。推送後確認線上檔案與 repo 一致（`curl` 比對 `data/events.json`）。

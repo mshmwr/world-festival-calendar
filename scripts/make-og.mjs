@@ -10,7 +10,7 @@ background:radial-gradient(circle at 85% 20%,#2a9d8f 0,transparent 45%),radial-g
 .s{font-size:38px;opacity:.92;line-height:1.5}.u{position:absolute;bottom:44px;left:90px;font-size:26px;opacity:.75}
 </style></head><body><div class="e">📅🌏</div><div class="t">環球節慶行事曆</div>
 <div class="s">${NC} 國節日・祭典・旅遊季節<br>每月出國推薦，依旅行社熱門程度標星</div>
-<div class="u">mshmwr.github.io/world-festival-calendar</div></body></html>`;
+<div class="u">mshmwr.github.io</div></body></html>`;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
 await p.setContent(html);

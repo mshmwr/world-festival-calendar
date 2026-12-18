@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
-export const SITE = "https://mshmwr.github.io/world-festival-calendar/";
+export const SITE = "https://mshmwr.github.io/";
 export const SITE_NAME = "環球節慶行事曆";
 // 贊助、廣告、聯盟行銷的設定在 js/site-config.js
 import { SITE_CONFIG, HAS_AFFILIATE, AFFILIATE_NOTE, affLink, cspFor, adsenseScript, gaScript, withTp, tpScript } from "../js/site-config.js";
