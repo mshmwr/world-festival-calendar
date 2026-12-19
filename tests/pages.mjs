@@ -52,7 +52,10 @@ for (const [p, s] of Object.entries(files)) {
   }
 }
 const locs = [...files["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-const pages = Object.keys(files).filter(p => p.endsWith(".html") && p !== "index.html");
+// 設成 noindex 的頁面（英文活動頁）不放進 sitemap
+const noindex = p => files[p].includes('<meta name="robots" content="noindex');
+const pages = Object.keys(files).filter(p => p.endsWith(".html") && p !== "index.html" && !noindex(p));
+for (const p of Object.keys(files).filter(p => p.endsWith(".html") && noindex(p))) if (locs.includes(SITE + p)) fail("sitemap.xml", `noindex 的頁面不該列入：${p}`);
 if (locs.length !== pages.length + 1) fail("sitemap.xml", `應有 ${pages.length + 1} 個網址，實際 ${locs.length} 個`);
 if (!existsSync(join(root, "og.png"))) fail("og.png", "分享圖不存在，請執行 node scripts/make-og.mjs");
 

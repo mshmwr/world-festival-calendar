@@ -445,7 +445,7 @@ const supportHTMLEn = (up = "") => (SUPPORT_URL ? `<div class="support"><p>This 
   + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 Report a problem</button>　` : ""}<a href="${up}en/tools.html">Travel tools</a>　<a href="${up}en/about.html">About</a>　<a href="${up}en/contact.html">Contact</a>　<a href="${up}privacy.html" hreflang="zh-Hant">Privacy policy (Chinese)</a></p>`
   + (SITE_CONFIG.reportEndpoint ? `<script src="${up}js/report.js" defer></script>` : "");
 
-function pageEn({ path, zh, title, desc, h1, lead, crumbs, body, ld }) {
+function pageEn({ path, zh, title, desc, h1, lead, crumbs, body, ld, noindex }) {
   const url = SITE + path;
   const up = "../".repeat(path.split("/").length - 1);
   const breadcrumb = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) };
@@ -455,8 +455,8 @@ function pageEn({ path, zh, title, desc, h1, lead, crumbs, body, ld }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="${cspFor(PAGE_CSP)}">${[gaScript(up), adsenseScript()].filter(Boolean).map(x => "\n" + x).join("")}
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="${cspFor(PAGE_CSP)}">${[gaScript(up), noindex ? "" : adsenseScript()].filter(Boolean).map(x => "\n" + x).join("")}
+<meta name="referrer" content="strict-origin-when-cross-origin">${noindex ? '\n<meta name="robots" content="noindex,follow">' : ""}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -695,7 +695,8 @@ ${months.map(m => `<li><a href="../m/${m}.html">Where to travel in ${EN_MONTHS[m
     desc, h1: `${e.n} ${main.y}`,
     lead: `${TYPE_EN[e.t]} in ${place}: ${fmtIv(main)}${approx}.`,
     crumbs: [[SITE_NAME_EN, "en/"], ["Festivals & events", "en/e/"], [e.n, path]],
-    body, ld,
+    // 活動頁由範本產生、內容較少，先不讓搜尋引擎收錄（AdSense「缺乏價值的內容」），也不放廣告
+    body, ld, noindex: true,
   });
 }
 
@@ -749,6 +750,7 @@ function englishIndex(zhIndex, E, nC) {
     ['>地圖</button>', '>Map</button>'], ['>全部縣市一覽</button>', '>All prefectures</button>'],
     ['placeholder="在一覽中搜尋景點、遺跡、祭典"', 'placeholder="Search sights, historic sites, festivals"'], ['>複製為 Markdown</button>', '>Copy as Markdown</button>'],
     ['aria-label="Markdown 內容"', 'aria-label="Markdown"'], ['aria-label="日本都道府縣地圖，依八大地方上色"', 'aria-label="Map of Japan\'s prefectures coloured by region"'],
+    [/(<!-- seo:intro -->)[\s\S]*?(<!-- \/seo:intro -->)/, `$1\n  ${introHTMLEn(E)}\n  $2`],
     [/(<!-- seo:links -->)[\s\S]*?(<!-- \/seo:links -->)/, `$1\n  ${indexLinksEn(E)}\n  $2`],
     [/(<!-- support -->)[\s\S]*?(<!-- \/support -->)/, `$1${supportHTMLEn("../")}$2`],
     [/<p>標「約」的日期[^<]*<\/p>/, '<p>Dates marked "approx." are estimates based on past years or on the lunar or Islamic calendar; Islamic holidays can shift by a day depending on the moon sighting, and local festivals follow each organiser\'s announcement.</p>'],
@@ -766,6 +768,26 @@ function englishIndex(zhIndex, E, nC) {
 }
 
 // ---------- 主頁的連結清單與 sitemap ----------
+// 首頁的網站說明（AdSense 要求頁面有實質內容）：數字跟著資料更新
+function introHTML(D) {
+  const nC = Object.keys(D.countries).length;
+  return `<section class="intro" aria-labelledby="intro-h">
+    <h2 id="intro-h">這個行事曆能做什麼</h2>
+    <p>環球節慶行事曆把 ${nC} 個國家的國定假日、祭典活動、體育賽事和最佳旅遊季節排在同一份月曆上，日本另外細分到 47 都道府縣的景點與祭典。出國前先看想去的月份有哪些活動、當地有沒有連假，就能避開人潮，或是刻意安排在祭典期間前往。</p>
+    <p>在地圖上點國家，或用區域、國家按鈕篩選，月曆就只顯示那些國家的活動；切換月份可以看全年。每個月份另有推薦頁，整理台灣旅行社當月主推的行程，依熱門程度標 1～3 顆星，開頭附當月的旅遊導讀；各國頁面則列出一年 12 個月的推薦、節日、景點和世界遺產。</p>
+    <p>國定假日依各國政府公布的年度假日表，祭典與活動以主辦單位和觀光局為優先來源，每月推薦和季節性體驗都附查證連結。依往年慣例或農曆、伊斯蘭曆推估的日期會標「約」；即將到來的活動每個月檢查一次，主辦單位公布正式日期後就更新。發現錯誤可以按頁尾的「回報錯誤或建議」告訴我們。</p>
+  </section>`;
+}
+function introHTMLEn(E) {
+  const nC = Object.keys(E.countries).length;
+  return `<section class="intro" aria-labelledby="intro-h">
+    <h2 id="intro-h">What this calendar does</h2>
+    <p>World Festival Calendar puts public holidays, festivals, sports events and the best travel seasons for ${nC} countries on a single calendar, with Japan broken down further into the sights and festivals of all 47 prefectures. Check what is on in the month you plan to travel and whether locals have a long weekend, so you can avoid the crowds or time your trip for a festival.</p>
+    <p>Click a country on the map, or filter by region or country, and the calendar shows only those events; switch months to see the whole year. Each month also has its own page with an overview of where to go, and every country page lists holidays, festivals, sights and World Heritage sites month by month.</p>
+    <p>Public holidays follow official government calendars, festivals come from organisers and tourism boards first, and seasonal picks link to their sources. Dates estimated from past years or the lunar or Islamic calendar are marked "approx."; upcoming events are checked every month and updated once organisers confirm them. Spotted a mistake? Use the report button at the bottom of the page.</p>
+  </section>`;
+}
+
 function indexLinks(D) {
   return `<nav class="seo-links" aria-labelledby="seo-h">
     <h2 id="seo-h">每月推薦與各國頁面</h2>
@@ -798,7 +820,7 @@ export function build() {
   files["tools.html"] = toolsPage();
   files["en/tools.html"] = toolsPageEn();
   files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html", "tools.html",
-    "en/", "en/about.html", "en/contact.html", "en/tools.html", ...EP.paths, ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
+    "en/", "en/about.html", "en/contact.html", "en/tools.html", "en/e/", ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
   const index = readFileSync(join(root, "index.html"), "utf8");
   const re = /(<!-- seo:links -->)[\s\S]*?(<!-- \/seo:links -->)/;
   if (!re.test(index)) throw new Error("index.html 缺少 <!-- seo:links --> 標記");
@@ -806,7 +828,9 @@ export function build() {
   if (!reS.test(index)) throw new Error("index.html 缺少 <!-- support --> 標記");
   // 標題與說明裡的國家數跟著資料更新
   const nC = Object.keys(D.countries).length;
-  files["index.html"] = index.replace(re, `$1\n  ${indexLinks(D)}\n  $2`).replace(reS, `$1${supportHTML()}$2`)
+  const reI = /(<!-- seo:intro -->)[\s\S]*?(<!-- \/seo:intro -->)/;
+  if (!reI.test(index)) throw new Error("index.html 缺少 <!-- seo:intro --> 標記");
+  files["index.html"] = index.replace(reI, `$1\n  ${introHTML(D)}\n  $2`).replace(re, `$1\n  ${indexLinks(D)}\n  $2`).replace(reS, `$1${supportHTML()}$2`)
     .replace(/<head>[\s\S]*?<\/head>/, h => h.replace(/\d+ 國/g, `${nC} 國`))
     .replace(/(<link rel="canonical" href="[^"]*">)(\n<link rel="alternate"[^\n]*){0,3}/, `$1\n${hreflang("", "en/")}`)
     .replace(/(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(">)/, (_, a, csp, b) => a + withTp(cspFor(csp)) + b)
