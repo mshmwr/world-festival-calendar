@@ -7,7 +7,7 @@ const errors = [];
 const fail = (where, msg) => errors.push(`${where}：${msg}`);
 
 // 1. 結構
-const files = { regions: "regions.json", countries: "countries.json", events: "events.json", japan: "japan.json", picks: "picks.json", future: "future.json", tools: "tools.json" };
+const files = { regions: "regions.json", countries: "countries.json", events: "events.json", japan: "japan.json", picks: "picks.json", future: "future.json", tools: "tools.json", guides: "month-guides.json" };
 const data = {};
 for (const [k, f] of Object.entries(files)) {
   data[k] = read(f);
@@ -18,6 +18,7 @@ for (const [k, f] of Object.entries(files)) {
 if (errors.length) report("結構錯誤修正後，會再進行代碼對應、日期與重複項目的檢查。");
 
 // 2. 交叉檢查
+for (let m = 1; m <= 12; m++) if (!data.guides.guides[m]) fail("month-guides.json", `缺少 ${m} 月的導讀`);
 const { regions, regionOf } = data.regions;
 const { countries, whNote } = data.countries;
 const { events } = data.events;

@@ -249,8 +249,10 @@ function monthPage(D, m) {
   const evHTML = `<ul class="evs">${evs.map(x => evLi(x, `（<a href="../c/${x.c.toLowerCase()}.html">${esc(cname(x.c))}</a>）`)).join("")}</ul>`;
   const faq = monthFAQ(D, m, all, evs);
   const faqHTML = `<section class="faq"><h2>${m} 月出國常見問題</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>`;
+  const guide = read("month-guides.json").guides[m];
   const body = `<p class="cta"><a href="../?m=${m}">在互動行事曆中查看 ${m} 月 →</a></p>
 ${monthNav("../", m)}
+<section class="guide"><h2>${m} 月旅遊導讀</h2>${guide.zh.map(p => `<p>${esc(p)}</p>`).join("")}</section>
 ${topHTML}
 <section><h2>各國 ${m} 月推薦</h2><nav class="toc" aria-label="跳到區域">${D.regions.filter(r => Object.keys(byCountry).some(code => D.countries[code].r === r.k)).map(r => `<a href="#r-${r.k}">${esc(r.n)}</a>`).join("")}</nav><ol class="tl">${regionHTML}</ol></section>
 <section><h2>${YEAR} 年 ${m} 月各國節日與祭典</h2><p>日本各縣市祭典請看<a href="../c/jp.html">日本頁面</a>或互動行事曆的日本專區。</p>${evHTML}</section>
@@ -574,8 +576,10 @@ function monthPageEn(E, m) {
   const nC = new Set(evs.map(x => x.c)).size;
   const desc = fitEn(`${M} festivals, public holidays and travel seasons in ${nC} countries. Highlights: `, evs.filter(x => x.t === "F" || x.t === "G").map(x => x.n));
   const faq = monthFAQEn(E, m, evs);
+  const guide = read("month-guides.json").guides[m];
   const body = `<p class="cta"><a href="../?m=${m}">Open ${M} in the interactive calendar →</a></p>
 ${monthNavEn("../../", m)}
+<section class="guide"><h2>Travelling in ${M}: an overview</h2>${guide.en.map(p => `<p>${esc(p)}</p>`).join("")}</section>
 <section><h2>Events in ${M} ${YEAR} by country</h2><nav class="toc" aria-label="Jump to region">${E.regions.filter(r => Object.keys(E.countries).some(code => E.countries[code].r === r.k && evs.some(x => x.c === code))).map(r => `<a href="#r-${r.k}">${esc(r.n)}</a>`).join("")}</nav><ol class="tl">${regionHTML}</ol></section>
 <section class="faq"><h2>${M} travel FAQ</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>
 <p>Trip picks for ${M}, rated by Taiwanese tour operators, are on the <a href="../../m/${m}.html" hreflang="zh-Hant">Chinese version of this page</a>. Japan's prefecture festivals are on the <a href="../c/jp.html">Japan page</a>.</p>

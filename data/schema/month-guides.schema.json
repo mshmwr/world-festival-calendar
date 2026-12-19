@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "月份導讀：月份頁開頭的原創介紹（m/1.html～m/12.html 與 en/m/）",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "guides": {
+      "type": "object",
+      "description": "鍵是月份 1～12；內容只寫 picks.json、events.json 裡已查證的事實",
+      "propertyNames": {
+        "pattern": "^([1-9]|1[0-2])$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "zh": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "中文段落"
+          },
+          "en": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "英文段落"
+          }
+        },
+        "required": [
+          "zh",
+          "en"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "$schema",
+    "guides"
+  ],
+  "additionalProperties": false
+}
