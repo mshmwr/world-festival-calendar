@@ -454,6 +454,7 @@
     {"c":"CH","t":"F","n":"阿爾卑斯趕牛下山節","d":"09-15~10-10","a":1,"x":"牛群戴花冠與牛鈴從高山牧場下山，各村有市集。"},
     {"c":"CH","t":"F","n":"伯恩洋蔥節","y":{"2027":"11-22"},"a":1,"x":"11 月第四個週一的洋蔥市集，伯恩舊城擺滿洋蔥編織。"},
     {"c":"CH","t":"F","n":"蘇黎世聖誕市集","d":"11-19~12-24","a":1,"x":"蘇黎世中央車站大廳的室內聖誕市集（現名 Polarzauber），天候不佳也能逛。","src":["https://www.zuerich.com/en/visit/shopping/christkindlimarkt","https://www.swissactivities.com/en-ch/christmas-markets/zurich/"]},
+    {"c":"CH","t":"F","n":"蒙特勒聖誕市集（Montreux Noël）","d":"11-20~12-24","a":1,"x":"日內瓦湖畔的聖誕市集，免費入場，12/24 下午 5 點結束。傍晚有「會飛的聖誕老公公」坐雪橇從市集上空飛過，每晚好幾趟，時間以官網公告為準。另外可以搭齒軌火車上羅謝德內山（Rochers-de-Naye）參觀聖誕老公公之家，需要付費預約。旅客分享：聖誕老公公真的會飛。","src":["https://radicalstorage.com/travel/fr/marche-de-noel-montreux/","https://www.lake-geneva-switzerland.com/montreux-vevey/visit-the-montreux-marche-de-noel-christmas-market-switzerland/","https://www.swissactivities.com/en-ch/christmas-markets/montreux/"]},
     {"c":"CH","t":"G","n":"溫根勞伯霍恩滑雪賽","y":{"2027":"01-15~01-17"},"x":"世界盃高山滑雪最長的滑降賽道，少女峰山區的冬季盛事。"},
     {"c":"CH","t":"F","n":"巴塞爾藝術展","y":{"2027":"06-17~06-20"},"a":1,"x":"全球最重要的現代與當代藝術博覽會。"},
     {"c":"CZ","t":"F","n":"布拉格之春音樂節","d":"05-12~06-03","x":"5/12 斯美塔納忌日開幕，演奏《我的祖國》。"},
