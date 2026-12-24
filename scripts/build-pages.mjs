@@ -11,7 +11,7 @@ export const SITE_NAME = "環球節慶行事曆";
 import { SITE_CONFIG, HAS_AFFILIATE, AFFILIATE_NOTE, affLink, cspFor, adsenseScript, gaScript, withTp, tpScript } from "../js/site-config.js";
 export const SUPPORT_URL = SITE_CONFIG.support;
 const supportHTML = (up = "") => (SUPPORT_URL ? `<div class="support"><p>這個行事曆免費使用。如果它幫你排好了旅行，歡迎請我喝杯咖啡，支持資料持續更新。</p><a class="kofi" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ 在 Ko-fi 請我喝杯咖啡</a></div>` : "")
-  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 回報錯誤或建議</button>　` : ""}${HAS_AFFILIATE ? AFFILIATE_NOTE + " " : ""}<a href="${up}tools.html">旅遊實用工具</a>　<a href="${up}about.html">關於本站</a>　<a href="${up}contact.html">聯絡我們</a>　<a href="${up}privacy.html">隱私權政策</a></p>`
+  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 回報錯誤或建議</button>　` : ""}${HAS_AFFILIATE ? AFFILIATE_NOTE + " " : ""}<a href="${up}christmas-markets.html">聖誕市集一覽</a>　<a href="${up}tools.html">旅遊實用工具</a>　<a href="${up}about.html">關於本站</a>　<a href="${up}contact.html">聯絡我們</a>　<a href="${up}privacy.html">隱私權政策</a></p>`
   + (SITE_CONFIG.reportEndpoint ? `<script src="${up}js/report.js" defer></script>` : "");
 const PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'";
 const YEAR = 2027; // 靜態頁的節慶日期以這一年為準，沒有這一年的資料就用前一年
@@ -255,7 +255,7 @@ ${monthNav("../", m)}
 <section class="guide"><h2>${m} 月旅遊導讀</h2>${guide.zh.map(p => `<p>${esc(p)}</p>`).join("")}</section>
 ${topHTML}
 <section><h2>各國 ${m} 月推薦</h2><nav class="toc" aria-label="跳到區域">${D.regions.filter(r => Object.keys(byCountry).some(code => D.countries[code].r === r.k)).map(r => `<a href="#r-${r.k}">${esc(r.n)}</a>`).join("")}</nav><ol class="tl">${regionHTML}</ol></section>
-<section><h2>${YEAR} 年 ${m} 月各國節日與祭典</h2><p>日本各縣市祭典請看<a href="../c/jp.html">日本頁面</a>或互動行事曆的日本專區。</p>${evHTML}</section>
+<section><h2>${YEAR} 年 ${m} 月各國節日與祭典</h2><p>日本各縣市祭典請看<a href="../c/jp.html">日本頁面</a>或互動行事曆的日本專區。</p>${[11, 12, 1].includes(m) ? `<p><a href="../christmas-markets.html">聖誕市集一覽：各國聖誕市集日期 →</a></p>` : ""}${evHTML}</section>
 ${faqHTML}
 ${regionNav(D, "../")}`;
   return page({
@@ -330,6 +330,51 @@ function aboutPage(D) {
     h1: "關於本站", lead: `一個月曆看 ${nC} 國的節日、祭典與旅遊季節。`, crumbs: [[SITE_NAME, ""], ["關於本站", "about.html"]], body,
   });
 }
+// 聖誕市集一覽：從 events.json 挑出祭典類的聖誕市集（名稱是聖誕市集・降臨節市集・聖誕村・耶誕城，或說明提到聖誕市集）
+const isXmas = e => e.t === "F" && (/(聖誕|耶誕|降臨節)(市集|村|城)/.test(e.n) || /聖誕市集/.test(e.x));
+function xmasByRegion(X, evs, li) {
+  return X.regions.map(r => {
+    const xs = evs.filter(e => X.countries[e.c].r === r.k);
+    return xs.length ? `<section><h2 id="r-${r.k}">${esc(r.n)}</h2><ul class="evs">${xs.map(li).join("")}</ul></section>` : "";
+  }).join("\n");
+}
+function xmasPage(D) {
+  const evs = D.evs.map((e, i) => ({ ...e, i })).filter(e => !e.p && isXmas(e)).map(e => ({ ...e, span: span(e) })).filter(e => e.span).sort((a, b) => sortKey(a.span) - sortKey(b.span));
+  const nC = new Set(evs.map(e => e.c)).size;
+  const intoJan = evs.filter(e => e.span.months.has(1)).map(e => `${D.countries[e.c].n}${e.n}`);
+  const picks = [11, 12].flatMap(m => Object.entries(D.picks[m] || {}).flatMap(([code, its]) => its.filter(it => /聖誕|耶誕/.test(it.n)).map(it => ({ ...it, code, m }))));
+  const seen = new Set(), uniq = picks.filter(it => (k => !seen.has(k) && seen.add(k))(it.code + it.n.split("：")[0])).sort((a, b) => b.pop - a.pop);
+  const body = `<p class="cta"><a href="m/12.html">12 月出國推薦 →</a></p>
+<section><p>歐洲的聖誕市集大多在 11 月下旬、將臨期開始前後開幕。德國市集多半開到 12 月 24 日平安夜，聖誕節當天休息；${intoJan.length ? `${intoJan.map(esc).join("、")}則會開到隔年 1 月。` : ""}標「約」的日期是依往年推估，出發前請以主辦單位當年公告為準。</p></section>
+${xmasByRegion(D, evs, x => evLi(x, `（<a href="c/${x.c.toLowerCase()}.html">${esc(D.countries[x.c].n)}</a>）`))}
+${uniq.length ? `<section><h2>旅行社推薦的聖誕行程</h2><p>台灣旅行社 11、12 月主推、和聖誕節相關的行程，依熱門程度標星：</p><ul class="picks">${uniq.map(it => pickLi(it, D.sourceNames, `（<a href="c/${it.code.toLowerCase()}.html#m${it.m}">${esc(D.countries[it.code].n)}</a>）`)).join("")}</ul></section>` : ""}`;
+  return page({
+    path: "christmas-markets.html", en: "en/christmas-markets.html",
+    title: `聖誕市集一覽：歐洲與世界各地聖誕市集日期｜${SITE_NAME}`,
+    desc: fit(`${nC} 國聖誕市集的日期與特色，依區域整理，附資料來源：`, evs.map(e => e.n), ""),
+    h1: "聖誕市集一覽",
+    lead: `${nC} 國、${evs.length} 個聖誕市集與聖誕節慶的日期和特色，依區域排列。`,
+    crumbs: [[SITE_NAME, ""], ["聖誕市集一覽", "christmas-markets.html"]], body,
+  });
+}
+function xmasPageEn(D, E) {
+  const idx = D.evs.map((e, i) => (!e.p && isXmas(e) ? i : -1)).filter(i => i >= 0);
+  const evs = idx.map(i => ({ ...E.evs[i], span: span(E.evs[i]) })).filter(e => e.span).sort((a, b) => sortKey(a.span) - sortKey(b.span));
+  const nC = new Set(evs.map(e => e.c)).size;
+  const li = x => `<li><span class="dt">${fmtSpanEn(x.span)}${x.a ? " (approx.)" : ""}</span> ${evNameEn(x, "../")} (<a href="c/${x.c.toLowerCase()}.html">${esc(E.countries[x.c].n)}</a>): ${esc(x.x)}${evSrc(x, "Sources: ", ", ")}</li>`;
+  const body = `<section><p>Most of Europe's Christmas markets open in late November, around the start of Advent. German markets usually run until Christmas Eve (24 December) and close on Christmas Day, while some others stay open into January. Dates marked "approx." are estimates based on past years; check the organiser's announcement before you travel.</p></section>
+${xmasByRegion(E, evs, li)}
+<p>Trip picks from Taiwanese tour operators are on the <a href="../christmas-markets.html" hreflang="zh-Hant">Chinese version of this page</a>.</p>`;
+  return pageEn({
+    path: "en/christmas-markets.html", zh: "christmas-markets.html",
+    title: `Christmas Markets: Dates in Europe and Around the World | ${SITE_NAME_EN}`,
+    desc: `Dates and highlights of ${evs.length} Christmas markets and festive events in ${nC} countries, grouped by region, with sources.`,
+    h1: "Christmas markets",
+    lead: `${evs.length} Christmas markets and festive events in ${nC} countries, grouped by region.`,
+    crumbs: [[SITE_NAME_EN, "en/"], ["Christmas markets", "en/christmas-markets.html"]], body,
+  });
+}
+
 // 旅遊實用工具（data/tools.json）：依分類列出，網址符合聯盟網域時走聯盟連結
 function toolsBody(tools, zh, tr = s => s) {
   const cats = [...new Set(tools.map(t => t.c))];
@@ -442,7 +487,7 @@ function englishData(D) {
 }
 
 const supportHTMLEn = (up = "") => (SUPPORT_URL ? `<div class="support"><p>This calendar is free to use. If it helped you plan a trip, you can buy me a coffee to keep the data up to date.</p><a class="kofi" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ Buy me a coffee on Ko-fi</a></div>` : "")
-  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 Report a problem</button>　` : ""}<a href="${up}en/tools.html">Travel tools</a>　<a href="${up}en/about.html">About</a>　<a href="${up}en/contact.html">Contact</a>　<a href="${up}privacy.html" hreflang="zh-Hant">Privacy policy (Chinese)</a></p>`
+  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 Report a problem</button>　` : ""}<a href="${up}en/christmas-markets.html">Christmas markets</a>　<a href="${up}en/tools.html">Travel tools</a>　<a href="${up}en/about.html">About</a>　<a href="${up}en/contact.html">Contact</a>　<a href="${up}privacy.html" hreflang="zh-Hant">Privacy policy (Chinese)</a></p>`
   + (SITE_CONFIG.reportEndpoint ? `<script src="${up}js/report.js" defer></script>` : "");
 
 function pageEn({ path, zh, title, desc, h1, lead, crumbs, body, ld, noindex }) {
@@ -581,6 +626,7 @@ function monthPageEn(E, m) {
 ${monthNavEn("../../", m)}
 <section class="guide"><h2>Travelling in ${M}: an overview</h2>${guide.en.map(p => `<p>${esc(p)}</p>`).join("")}</section>
 <section><h2>Events in ${M} ${YEAR} by country</h2><nav class="toc" aria-label="Jump to region">${E.regions.filter(r => Object.keys(E.countries).some(code => E.countries[code].r === r.k && evs.some(x => x.c === code))).map(r => `<a href="#r-${r.k}">${esc(r.n)}</a>`).join("")}</nav><ol class="tl">${regionHTML}</ol></section>
+${[11, 12, 1].includes(m) ? `<p><a href="../christmas-markets.html">Christmas markets: dates around the world →</a></p>` : ""}
 <section class="faq"><h2>${M} travel FAQ</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}</section>
 <p>Trip picks for ${M}, rated by Taiwanese tour operators, are on the <a href="../../m/${m}.html" hreflang="zh-Hant">Chinese version of this page</a>. Japan's prefecture festivals are on the <a href="../c/jp.html">Japan page</a>.</p>
 ${regionNavEn(E, "../../")}`;
@@ -819,8 +865,10 @@ export function build() {
   files["en/contact.html"] = contactPageEn();
   files["tools.html"] = toolsPage();
   files["en/tools.html"] = toolsPageEn();
-  files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html", "tools.html",
-    "en/", "en/about.html", "en/contact.html", "en/tools.html", "en/e/", ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
+  files["christmas-markets.html"] = xmasPage(D);
+  files["en/christmas-markets.html"] = xmasPageEn(D, E);
+  files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html", "tools.html", "christmas-markets.html",
+    "en/", "en/about.html", "en/contact.html", "en/tools.html", "en/christmas-markets.html", "en/e/", ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
   const index = readFileSync(join(root, "index.html"), "utf8");
   const re = /(<!-- seo:links -->)[\s\S]*?(<!-- \/seo:links -->)/;
   if (!re.test(index)) throw new Error("index.html 缺少 <!-- seo:links --> 標記");
