@@ -1,6 +1,6 @@
 {
   "$schema": "./schema/picks.schema.json",
-  "sourceNames": {"liontravel.com":"雄獅旅遊","colatour.com.tw":"可樂旅遊","settour.com.tw":"東南旅遊","travel4u.com.tw":"山富旅遊","eztravel.com.tw":"易遊網","kkday.com":"KKday","klook.com":"Klook","formula1.com":"F1 官網","acm.mc":"摩納哥汽車俱樂部","montecarlosbm.com":"蒙地卡羅 SBM","visitmonaco.com":"摩納哥觀光局"},
+  "sourceNames": {"liontravel.com":"雄獅旅遊","colatour.com.tw":"可樂旅遊","settour.com.tw":"東南旅遊","travel4u.com.tw":"山富旅遊","eztravel.com.tw":"易遊網","kkday.com":"KKday","klook.com":"Klook","formula1.com":"F1 官網","acm.mc":"摩納哥汽車俱樂部","montecarlosbm.com":"蒙地卡羅 SBM","visitmonaco.com":"摩納哥觀光局","n-kishou.com":"日本氣象株式會社"},
   "picks": {
     "1": {
       "JP": [
@@ -521,7 +521,7 @@
     "3": {
       "JP": [
         {"n":"九州賞櫻：熊本城、福岡舞鶴公園","pop":3,"x":"九州櫻花約 3 月下旬開，比本州早；易遊網、可樂、東南、山富都有 3 月下旬出發的九州賞櫻團。花況看天氣，沒開就照行程遊覽。","src":["https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001888/FUK05KHH007","https://www.colatour.com.tw/C10A_TourSell/C10A16_TourItinerary.aspx?PatternNo=222563","https://tour.settour.com.tw/product/GFG0000025983","https://www.travel4u.com.tw/group/itinerary/FUK05WL10/"]},
-        {"n":"東京、京都、大阪櫻花","pop":3,"x":"通常 3 月底到 4 月初滿開，京都略早；2027 年開花預測要到年初才公布，建議訂可改期的行程。","src":["https://www.kkday.com/en/blog/58553/kyoto-cherry-blossom","https://blog.settour.com.tw/japan/cherry-blossoms/","https://www.colatour.com.tw/webDM/ticket/sale/jpkr/sakura.html"]},
+        {"n":"東京、京都、大阪櫻花","pop":3,"x":"通常 3 月底到 4 月初滿開；日本氣象株式會社 12/17 首次預測東京約 3/19、京都與大阪約 3/24 開花，1/5 會再更新，建議訂可改期的行程。","src":["https://n-kishou.com/corp/news-contents/sakura/","https://www.kkday.com/en/blog/58553/kyoto-cherry-blossom","https://blog.settour.com.tw/japan/cherry-blossoms/","https://www.colatour.com.tw/webDM/ticket/sale/jpkr/sakura.html"]},
         {"n":"伊豆河津櫻（3 月上旬前）","pop":2,"x":"河津櫻花期到 3 月上旬，3 月初去還看得到尾聲。","src":["https://vacation.eztravel.com.tw/sight/plc0000056642/kawazu-sakura-%E6%B2%B3%E6%B4%A5%E6%AB%BB","https://tour.settour.com.tw/product/GFG0000002855"]},
         {"n":"柳川女兒節","pop":1,"p":"40","x":"3 月初福岡柳川有女兒節「さげもん」吊飾與遊船活動。","src":["https://www.kkday.com/zh-tw/blog/64375/march-where-to-travel"]}
       ],
@@ -754,7 +754,7 @@
     },
     "4": {
       "JP": [
-        {"n":"東京、京都、大阪櫻花","pop":3,"x":"本州櫻花通常 3 月底到 4 月上旬滿開，是全年最熱門的日本團；2027 年開花預測要年初公布，花況看天氣。","src":["https://blog.eztravel.com.tw/japan-sakura-guide/","https://blog.settour.com.tw/japan/cherry-blossoms/","https://www.colatour.com.tw/webDM/ticket/sale/jpkr/sakura.html"]},
+        {"n":"東京、京都、大阪櫻花","pop":3,"x":"本州櫻花通常 3 月底到 4 月上旬滿開，是全年最熱門的日本團；日本氣象株式會社 12/17 首次預測東京約 3/27、京都約 4/1 滿開，花況看天氣。","src":["https://n-kishou.com/corp/news-contents/sakura/","https://blog.eztravel.com.tw/japan-sakura-guide/","https://blog.settour.com.tw/japan/cherry-blossoms/","https://www.colatour.com.tw/webDM/ticket/sale/jpkr/sakura.html"]},
         {"n":"東北賞櫻：弘前城、角館、北上展勝地","pop":3,"x":"4 月中旬到下旬，弘前城櫻花祭約 4 月下旬到 5/5；易遊網、東南、雄獅都有東北賞櫻團（2027/4/20 已有團）。","src":["https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001913/F0527068","https://tour.settour.com.tw/product/GFG0000025683","https://www.liontravel.com/promotion/season/global-flower/sakura-tohoku.html"]},
         {"n":"立山黑部雪之大谷","pop":3,"p":"16","x":"預定 4/15 開山，最高 20 公尺雪牆，4 月中到 6 月中最壯觀；北陸團常搭配合掌村。天候不佳可能封閉。","src":["https://www.settour.com.tw/act/gfg/japan/tateyama/","https://blog.settour.com.tw/world/jpalpenroute/","https://www.japan.travel/en/guide/april/"]},
         {"n":"高山祭（春季山王祭）","pop":2,"p":"21","x":"每年 4/14～4/15，華麗屋台花車與機關人偶表演，日本三大美祭之一。","src":["https://www.japan.travel/en/guide/april/","https://haveagood-holiday.com/en/articles/japan-april-things-to-do"]}

@@ -136,3 +136,10 @@ footer .legal button.report{font:inherit;font-weight:600;color:var(--accent);bac
 .lang{float:right;margin:0;font-size:13px}.lang a{padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none}
 /* iPhone Safari 遇到字級小於 16px 的輸入框會自動放大畫面；觸控裝置與窄螢幕一律用 16px（不鎖縮放，使用者仍可手動放大） */
 @media (max-width:900px),(pointer:coarse){input,select,textarea,.report-dlg input,.report-dlg select,.report-dlg textarea{font-size:16px}}
+
+/* 櫻花開花預測表（japan-sakura.html） */
+table.fc{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-variant-numeric:tabular-nums}
+table.fc th,table.fc td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.fc thead th{font-size:13px;color:var(--muted);font-weight:600}
+table.fc tbody tr:last-child th,table.fc tbody tr:last-child td{border-bottom:0}
+table.fc small{font-weight:400}

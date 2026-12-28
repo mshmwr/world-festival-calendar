@@ -11,7 +11,7 @@ export const SITE_NAME = "環球節慶行事曆";
 import { SITE_CONFIG, HAS_AFFILIATE, AFFILIATE_NOTE, affLink, cspFor, adsenseScript, gaScript, withTp, tpScript } from "../js/site-config.js";
 export const SUPPORT_URL = SITE_CONFIG.support;
 const supportHTML = (up = "") => (SUPPORT_URL ? `<div class="support"><p>這個行事曆免費使用。如果它幫你排好了旅行，歡迎請我喝杯咖啡，支持資料持續更新。</p><a class="kofi" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ 在 Ko-fi 請我喝杯咖啡</a></div>` : "")
-  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 回報錯誤或建議</button>　` : ""}${HAS_AFFILIATE ? AFFILIATE_NOTE + " " : ""}<a href="${up}christmas-markets.html">聖誕市集一覽</a>　<a href="${up}tools.html">旅遊實用工具</a>　<a href="${up}about.html">關於本站</a>　<a href="${up}contact.html">聯絡我們</a>　<a href="${up}privacy.html">隱私權政策</a></p>`
+  + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 回報錯誤或建議</button>　` : ""}${HAS_AFFILIATE ? AFFILIATE_NOTE + " " : ""}<a href="${up}christmas-markets.html">聖誕市集一覽</a>　<a href="${up}japan-sakura.html">日本櫻花季</a>　<a href="${up}tools.html">旅遊實用工具</a>　<a href="${up}about.html">關於本站</a>　<a href="${up}contact.html">聯絡我們</a>　<a href="${up}privacy.html">隱私權政策</a></p>`
   + (SITE_CONFIG.reportEndpoint ? `<script src="${up}js/report.js" defer></script>` : "");
 const PAGE_CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'";
 const YEAR = 2027; // 靜態頁的節慶日期以這一年為準，沒有這一年的資料就用前一年
@@ -181,8 +181,9 @@ function countryPage(D, code) {
   const list = (h, xs) => xs?.length ? `<section><h2>${h}</h2><ul class="tags">${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : "";
   const wh = c.wh?.length ? `<section><h2>世界遺產</h2><ul class="tags">${c.wh.map(([n, k]) => `<li>${esc(n)}<small>（${WN[k]}）</small></li>`).join("")}</ul></section>` : "";
   const prefs = code === "JP" ? `<section><h2>日本 47 都道府縣</h2>${D.japan.areas.map(a => `<p><b>${esc(a.n)}</b> ${D.japan.prefectures.filter(p => p.a === a.k).map(p => esc(p.n)).join("、")}</p>`).join("")}<p>各縣市的景點、遺跡、世界遺產與祭典，請到<a href="../?c=JP">互動行事曆的日本專區</a>查看。</p></section>` : "";
+  const sakura = code === "JP" ? `<p><a href="../japan-sakura.html">${YEAR} 日本櫻花開花預測與賞櫻名所 →</a></p>` : "";
   const body = `<p class="cta"><a href="../?c=${code}">在互動行事曆中查看${esc(c.n)} →</a></p>
-${monthNav("../")}
+${sakura}${monthNav("../")}
 <section><h2>${esc(c.n)}每月推薦景點與行程</h2><ol class="tl">${picksHTML}</ol></section>
 <section><h2>${esc(c.n)}節日、祭典與旅遊季節（${YEAR} 年）</h2>${evHTML}</section>
 ${futureHTML(D, code)}
@@ -255,7 +256,7 @@ ${monthNav("../", m)}
 <section class="guide"><h2>${m} 月旅遊導讀</h2>${guide.zh.map(p => `<p>${esc(p)}</p>`).join("")}</section>
 ${topHTML}
 <section><h2>各國 ${m} 月推薦</h2><nav class="toc" aria-label="跳到區域">${D.regions.filter(r => Object.keys(byCountry).some(code => D.countries[code].r === r.k)).map(r => `<a href="#r-${r.k}">${esc(r.n)}</a>`).join("")}</nav><ol class="tl">${regionHTML}</ol></section>
-<section><h2>${YEAR} 年 ${m} 月各國節日與祭典</h2><p>日本各縣市祭典請看<a href="../c/jp.html">日本頁面</a>或互動行事曆的日本專區。</p>${[11, 12, 1].includes(m) ? `<p><a href="../christmas-markets.html">聖誕市集一覽：各國聖誕市集日期 →</a></p>` : ""}${evHTML}</section>
+<section><h2>${YEAR} 年 ${m} 月各國節日與祭典</h2><p>日本各縣市祭典請看<a href="../c/jp.html">日本頁面</a>或互動行事曆的日本專區。</p>${[11, 12, 1].includes(m) ? `<p><a href="../christmas-markets.html">聖誕市集一覽：各國聖誕市集日期 →</a></p>` : ""}${[1, 2, 3, 4].includes(m) ? `<p><a href="../japan-sakura.html">${YEAR} 日本櫻花開花預測與賞櫻名所 →</a></p>` : ""}${evHTML}</section>
 ${faqHTML}
 ${regionNav(D, "../")}`;
   return page({
@@ -372,6 +373,42 @@ ${xmasByRegion(E, evs, li)}
     h1: "Christmas markets",
     lead: `${evs.length} Christmas markets and festive events in ${nC} countries, grouped by region.`,
     crumbs: [[SITE_NAME_EN, "en/"], ["Christmas markets", "en/christmas-markets.html"]], body,
+  });
+}
+
+// 日本櫻花季：data/sakura.json 的開花預測與賞櫻名所，加上 japan.json 裡的櫻花祭與 picks.json 的日本賞櫻行程
+const isSakura = s => /櫻/.test(s) && !/芝櫻/.test(s);
+const md = s => s.split("-").map(Number).join("/");
+const diffTxt = n => n < 0 ? `早 ${-n} 天` : n > 0 ? `晚 ${n} 天` : "和平年相同";
+function sakuraPage(D, S) {
+  const F = S.forecast, pn = id => D.prefName[id];
+  const host = u => esc(new URL(u).hostname.replace(/^www\./, ""));
+  const srcA = us => us.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${host(u)}</a>`).join("、");
+  const pubD = F.published.split("-").map(Number), nextD = F.next.split("-").map(Number);
+  const cities = F.cities;
+  const table = `<table class="fc"><thead><tr><th scope="col">城市</th><th scope="col">開花</th><th scope="col">滿開</th><th scope="col">開花和平年比</th></tr></thead><tbody>${cities.map(c => `<tr><th scope="row">${esc(c.n)}<small>（${esc(pn(c.p))}）</small></th><td>${md(c.b)} 前後</td><td>${md(c.f)} 前後</td><td>${diffTxt(c.bd)}</td></tr>`).join("")}</tbody></table>`;
+  const evs = D.evs.filter(e => e.p && isSakura(e.n)).map(e => ({ ...e, span: span(e) })).filter(e => e.span).sort((a, b) => sortKey(a.span) - sortKey(b.span));
+  const seen = new Set();
+  const picks = [1, 2, 3, 4, 5].flatMap(m => (D.picks[m]?.JP || []).filter(it => isSakura(it.n)).map(it => ({ ...it, m })))
+    .filter(it => !seen.has(it.n) && seen.add(it.n)).sort((a, b) => b.pop - a.pop || a.m - b.m);
+  const spotCities = cities.filter(c => S.spots[c.p]);
+  const first = cities[0], last = cities[cities.length - 1];
+  const body = `<p class="cta"><a href="c/jp.html#m3">日本 3 月推薦行程 →</a></p>
+<section><p>${esc(F.by)}在 ${pubD[0]} 年 ${pubD[1]}/${pubD[2]} 發布 ${YEAR} 年${esc(F.round)}櫻花開花與滿開預測：最早開的是${esc(first.n)}，約 ${md(first.b)} 開花、${md(first.f)} 滿開；最晚的是${esc(last.n)}，約 ${md(last.b)} 開花。${esc(F.trend)}下一次更新是 ${nextD[1]}/${nextD[2]}，預測會隨天氣修正，出發前請再確認最新預測。<small class="src">來源：${srcA(F.src)}</small></p></section>
+<section><h2 id="forecast">${YEAR} 年櫻花開花預測（染井吉野櫻）</h2>${table}<p><small>${esc(S.defs.x)} 來源：${srcA(S.defs.src)}</small></p></section>
+<section><h2 id="early">1～2 月先開的早櫻</h2><ul class="evs">${S.early.map(e => `<li><b>${esc(e.n)}</b>（${esc(pn(e.p))}）：${esc(e.x)} <small class="src">來源：${srcA(e.src)}</small></li>`).join("")}</ul></section>
+<section><h2 id="spots">各城市的賞櫻名所</h2><p>依預測開花日由早到晚排列。</p>${spotCities.map(c => `<h3>${esc(c.n)}<small>（${esc(pn(c.p))}，約 ${md(c.b)} 開花、${md(c.f)} 滿開）</small></h3><ul class="evs">${S.spots[c.p].map(([n, x]) => `<li><b>${esc(n)}</b>：${esc(x)}</li>`).join("")}</ul>`).join("")}<p><small>名所資料來源：${srcA(S.spotsSrc)}</small></p></section>
+${evs.length ? `<section><h2 id="festivals">各縣櫻花祭與花季（${YEAR} 年）</h2><ul class="evs">${evs.map(x => evLi(x, `（${esc(pn(x.p))}）`)).join("")}</ul></section>` : ""}
+${picks.length ? `<section><h2 id="tours">旅行社推薦的日本賞櫻行程</h2><p>台灣旅行社 1～5 月主推的日本賞櫻行程，依熱門程度標星：</p><ul class="picks">${picks.map(it => pickLi(it, D.sourceNames, `（<a href="c/jp.html#m${it.m}">${it.m} 月</a>${it.p ? `・${esc(pn(it.p))}` : ""}）`)).join("")}</ul></section>` : ""}
+<section><h2 id="book">預訂賞櫻行程</h2><p>Klook 依城市整理的賞櫻相關行程，有一日遊、和服租借等；部分是一般觀光行程，預訂前請看行程說明有沒有包含賞櫻景點。</p><ul>${S.book.map(b => { const l = affLink(b.u); return `<li><a href="${esc(l.href)}" rel="nofollow noopener${l.sponsored ? " sponsored" : ""}" target="_blank">${esc(b.n)}</a></li>`; }).join("")}</ul></section>
+<p>日本各縣的景點、祭典與全年體驗，請看<a href="c/jp.html">日本頁面</a>或<a href="?c=JP&amp;m=3">互動行事曆的日本專區</a>。</p>`;
+  return page({
+    path: "japan-sakura.html",
+    title: `${YEAR} 日本櫻花季：開花預測、賞櫻名所與櫻花祭｜${SITE_NAME}`,
+    desc: fit(`${YEAR} 日本櫻花開花預測與賞櫻名所，附資料來源：`, cities.map(c => `${c.n} ${md(c.b)}`), ""),
+    h1: `${YEAR} 日本櫻花季`,
+    lead: `${cities.length} 個城市的開花與滿開預測、各地賞櫻名所、櫻花祭日期和旅行社賞櫻行程。`,
+    crumbs: [[SITE_NAME, ""], [`${YEAR} 日本櫻花季`, "japan-sakura.html"]], body,
   });
 }
 
@@ -867,7 +904,8 @@ export function build() {
   files["en/tools.html"] = toolsPageEn();
   files["christmas-markets.html"] = xmasPage(D);
   files["en/christmas-markets.html"] = xmasPageEn(D, E);
-  files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html", "tools.html", "christmas-markets.html",
+  files["japan-sakura.html"] = sakuraPage(D, read("sakura.json"));
+  files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html", "tools.html", "christmas-markets.html", "japan-sakura.html",
     "en/", "en/about.html", "en/contact.html", "en/tools.html", "en/christmas-markets.html", "en/e/", ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
   const index = readFileSync(join(root, "index.html"), "utf8");
   const re = /(<!-- seo:links -->)[\s\S]*?(<!-- \/seo:links -->)/;
