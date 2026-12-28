@@ -96,7 +96,7 @@ npm run dev        # 開啟 http://localhost:8000/
 
 主頁網址可以帶參數：`?c=JP` 開在日本、`?m=7` 開在 7 月（今年已過就開明年），可以一起用，例如 `?c=FR&m=7`。
 
-網站在網域根目錄，`robots.txt`（在 mshmwr.github.io 儲存庫）指向 `https://mshmwr.github.io/sitemap.xml`。Google Search Console 請用網址前綴資源 `https://mshmwr.github.io/`，驗證後提交 `sitemap.xml`。根目錄的 `google0c6ad999e91924d9.html`（舊資源）與 `google818295728ff128ad.html`（`https://mshmwr.github.io/` 資源）是 Search Console 的擁有權驗證檔，刪掉會失去驗證，請保留。
+網站在網域根目錄，`robots.txt`（在 mshmwr.github.io 儲存庫）指向 `https://mshmwr.github.io/sitemap.xml`。Google Search Console 請用網址前綴資源 `https://mshmwr.github.io/`，驗證後提交 `sitemap.xml`。根目錄的 `google0c6ad999e91924d9.html`（舊資源）與 `google818295728ff128ad.html`（`https://mshmwr.github.io/` 資源）是 Search Console 的擁有權驗證檔，刪掉會失去驗證，請保留。舊網址的轉址頁（gh-pages）也附一份 `sitemap.xml`，列出相同頁面的舊網址，讓舊資源提交的 sitemap 能被擷取、Google 能找到轉址；由 `scripts/make-redirects.mjs` 依根目錄 sitemap 產生。sitemap 只放可索引的頁面，`en/e/` 的英文活動頁設成 noindex，不列入。
 
 ## 資訊安全
 
