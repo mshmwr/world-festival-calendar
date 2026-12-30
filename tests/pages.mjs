@@ -43,6 +43,8 @@ for (const [p, s] of Object.entries(files)) {
   if (SUPPORT_URL && !s.includes(`href="${SUPPORT_URL}"`)) fail(p, "缺少贊助按鈕");
   if (titles.has(title)) fail(p, `標題和 ${titles.get(title)} 重複`); else titles.set(title, p);
   if (descs.has(desc)) fail(p, `說明和 ${descs.get(desc)} 重複`); else descs.set(desc, p);
+  // 空的 href 或只有 ?參數 會連回頁面自己，回首頁要寫 ./
+  if (/href="(\?[^"]*)?"/.test(s)) fail(p, "有連回本頁的空連結（href=\"\" 或 href=\"?…\"），回首頁請用 ./");
   // 站內連結都要指到存在的檔案
   for (const [, href] of s.matchAll(/href="([^"#?]*)(?:[#?][^"]*)?"/g)) {
     if (!href || /^(https?:|mailto:)/.test(href)) continue;
