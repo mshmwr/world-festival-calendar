@@ -66,9 +66,10 @@ const st = {
 };
 // 只讀回 H、F、S 三個布林值，其他內容一律忽略
 try { const saved = JSON.parse(localStorage.getItem("fest-types")); for (const k of Object.keys(st.types)) if (typeof saved?.[k] === "boolean") st.types[k] = saved[k]; } catch(_) {}
-// 網址參數：?m=1～12 開在該月（今年已過就開明年），?c=國家代碼 開在該國；國家頁與月份頁的連結會帶這兩個參數
+// 網址參數：?m=1～12 開在該月（今年已過就開明年），?c=國家代碼 開在該國；國家頁與月份頁的連結會帶這兩個參數。
+// ?p=01～47 開在日本該都道府縣（櫻花季頁的城市連結會帶）
 const qs = new URLSearchParams(location.search);
-const qm = Number(qs.get("m")), qc = (qs.get("c") || "").toUpperCase();
+const qm = Number(qs.get("m")), qc = (qs.get("c") || "").toUpperCase(), qp = qs.get("p") || "";
 if (qm >= 1 && qm <= 12){
   st.m = qm - 1;
   if (st.y === now.getFullYear() && st.m < now.getMonth() && YEARS.includes(st.y + 1)) st.y++;
@@ -575,6 +576,11 @@ let rw = innerWidth;
 addEventListener("resize", () => { if ((rw <= 620) !== (innerWidth <= 620)){ rw = innerWidth; renderCalendar(); } });
 render();
 if (COUNTRIES[qc]) selectCountry(qc);
+if (Object.hasOwn(PREF_BY_ID, qp)){
+  if (st.country !== "JP") selectCountry("JP");
+  selectPref(qp);
+  if (innerWidth > 900) document.getElementById("jp").scrollIntoView({block:"start"});
+}
 
 // 測試與除錯用：讓瀏覽器自動化測試能讀取狀態、直接切換畫面
 window.app = { st, render, selectCountry, selectPref, selectEvent, selectDay, setRegion, ymd, ALL, REGIONS, REGION_OF, COUNTRIES, WH_NOTE, EVENTS, JP_AREAS, PREFS, JP_NATIONAL, PICKS, TOPO, JPTOPO };
