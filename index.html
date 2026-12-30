@@ -31,12 +31,14 @@
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/search.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <div>
       <h1>環球節慶行事曆</h1><a class="lang" href="en/" hreflang="en" lang="en">English</a>
+      <!-- search --><div class="site-search"><input type="search" role="combobox" aria-expanded="false" aria-controls="ss-list" aria-autocomplete="list" autocomplete="off" enterkeyhint="search" placeholder="搜尋節日、國家、城市" aria-label="搜尋全站的節日、國家、城市與景點"><span class="ss-status" role="status"></span><div class="ss-pop" hidden></div></div><!-- /search -->
       <p class="sub" id="sub">各國國定假日、祭典與最佳旅遊季節，附旅行團必去景點、自然景色與世界遺產。點地圖上的國家或下方的區域就能篩選。</p>
     </div>
     <div class="legend-types" aria-label="圖例">
@@ -74,7 +76,7 @@
       <button class="tbtn" data-t="F" aria-pressed="true"><i class="sw F"></i>祭典活動</button>
       <button class="tbtn" data-t="G" aria-pressed="true"><i class="sw G"></i>體育賽事</button>
       <button class="tbtn" data-t="S" aria-pressed="true"><i class="sw S"></i>旅遊季節</button>
-      <input id="q" type="search" placeholder="搜尋節慶或國家">
+      <input id="q" type="search" placeholder="篩選本月的節慶或國家">
     </div>
   </div>
   <div class="active-filter" id="af"></div>
@@ -164,6 +166,7 @@
     document.querySelector(".wrap").prepend(box);
   }
 </script>
+<script src="js/search.js" defer></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>

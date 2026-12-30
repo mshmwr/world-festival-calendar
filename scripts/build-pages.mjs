@@ -74,6 +74,8 @@ function sourceName(url, names) {
 // ---------- 共用版型 ----------
 // 中英版本互相對應的 hreflang 標記；zh、en 為相對 SITE 的路徑
 const hreflang = (zh, en) => `<link rel="alternate" hreflang="zh-Hant" href="${SITE}${zh}">\n<link rel="alternate" hreflang="en" href="${SITE}${en}">\n<link rel="alternate" hreflang="x-default" href="${SITE}${zh}">`;
+// 頁首的全站搜尋框（js/search.js 負責搜尋與顯示結果；沒有 JavaScript 時由 css/search.css 隱藏）
+const searchBox = zh => `<div class="site-search"><input type="search" role="combobox" aria-expanded="false" aria-controls="ss-list" aria-autocomplete="list" autocomplete="off" enterkeyhint="search" placeholder="${zh ? "搜尋節日、國家、城市" : "Search festivals, countries, cities"}" aria-label="${zh ? "搜尋全站的節日、國家、城市與景點" : "Search festivals, countries, cities and sights"}"><span class="ss-status" role="status"></span><div class="ss-pop" hidden></div></div>`;
 function page({ path, title, desc, h1, lead, crumbs, body, ld, en }) {
   const url = SITE + path;
   const depth = path.split("/").length - 1;
@@ -108,7 +110,9 @@ function page({ path, title, desc, h1, lead, crumbs, body, ld, en }) {
 <link rel="icon" href="${up}favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="${up}favicon-192.png">
 <link rel="stylesheet" href="${up}css/page.css">
+<link rel="stylesheet" href="${up}css/search.css">
 <script src="${up}js/page.js" defer></script>
+<script src="${up}js/search.js" defer></script>
 ${lds}
 </head>
 <body>
@@ -117,6 +121,7 @@ ${en ? `<p class="lang"><a href="${up}${en}" hreflang="en" lang="en">English</a>
 <header>
 <h1>${esc(h1)}</h1>
 <p class="lead">${esc(lead)}</p>
+${searchBox(true)}
 </header>
 <main>
 ${body}
@@ -561,7 +566,9 @@ ${hreflang(zh, path)}
 <link rel="icon" href="${up}favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="${up}favicon-192.png">
 <link rel="stylesheet" href="${up}css/page.css">
+<link rel="stylesheet" href="${up}css/search.css">
 <script src="${up}js/page.js" defer></script>
+<script src="${up}js/search.js" defer></script>
 ${lds}
 </head>
 <body>
@@ -570,6 +577,7 @@ ${lds}
 <header>
 <h1>${esc(h1)}</h1>
 <p class="lead">${esc(lead)}</p>
+${searchBox(false)}
 </header>
 <main>
 ${body}
@@ -817,7 +825,7 @@ function englishIndex(zhIndex, E, nC) {
     [`<meta property="og:url" content="${SITE}">`, `<meta property="og:url" content="${SITE}en/">`],
     [/<script type="application\/ld\+json">[^<]*<\/script>/, `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: SITE_NAME_EN, url: SITE + "en/", inLanguage: "en" }, { "@type": "WebApplication", name: SITE_NAME_EN, url: SITE + "en/", applicationCategory: "TravelApplication", operatingSystem: "Any", inLanguage: "en", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }] })}</script>`],
     ['href="favicon.svg"', 'href="../favicon.svg"'], ['href="favicon-192.png" sizes', 'href="../favicon-192.png" sizes'], ['<link rel="apple-touch-icon" href="favicon-192.png">', '<link rel="apple-touch-icon" href="../favicon-192.png">'],
-    ['href="css/style.css"', 'href="../css/style.css"'], ['src="vendor/d3.min.js"', 'src="../vendor/d3.min.js"'], ['src="vendor/topojson.min.js"', 'src="../vendor/topojson.min.js"'], ['src="js/app.js"', 'src="../js/app.js"'],
+    ['href="css/style.css"', 'href="../css/style.css"'], ['href="css/search.css"', 'href="../css/search.css"'], [searchBox(true), searchBox(false)], ['src="vendor/d3.min.js"', 'src="../vendor/d3.min.js"'], ['src="vendor/topojson.min.js"', 'src="../vendor/topojson.min.js"'], ['src="js/app.js"', 'src="../js/app.js"'],
     ['href="privacy.html"', 'href="../privacy.html" hreflang="zh-Hant"'],
     ['<h1>環球節慶行事曆</h1>', `<h1>World Festival Calendar</h1>`],
     ['<a class="lang" href="en/" hreflang="en" lang="en">English</a>', '<a class="lang" href="../" hreflang="zh-Hant" lang="zh-Hant">中文</a>'],
@@ -828,7 +836,7 @@ function englishIndex(zhIndex, E, nC) {
     ['深色＝本月有活動　拖曳可移動地圖，Ctrl＋滾輪縮放', 'Darker = events this month · Drag to pan, Ctrl + scroll to zoom'],
     ['aria-label="區域篩選"', 'aria-label="Region filter"'], ['aria-label="國家篩選"', 'aria-label="Country filter"'],
     ['aria-label="上個月"', 'aria-label="Previous month"'], ['aria-label="下個月"', 'aria-label="Next month"'], ['aria-label="年份"', 'aria-label="Year"'],
-    ['placeholder="搜尋節慶或國家"', 'placeholder="Search events or countries"'], ['aria-label="月曆"', 'aria-label="Calendar"'],
+    ['placeholder="篩選本月的節慶或國家"', 'placeholder="Filter this month\'s events or countries"'], ['aria-label="月曆"', 'aria-label="Calendar"'],
     ['<div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>', '<div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>'],
     ['<h2 id="jp-h">日本 47 都道府縣</h2>', '<h2 id="jp-h">Japan\'s 47 prefectures</h2>'],
     ['每個縣市的知名景點、遺跡史蹟、世界遺產與祭典活動。點地圖或縣名查看，祭典日期會同步排進上方月曆。', 'Top sights, historic sites, World Heritage and festivals in every prefecture. Click the map or a name; festival dates also appear in the calendar above.'],
@@ -872,6 +880,44 @@ function introHTMLEn(E) {
     <p>Click a country on the map, or filter by region or country, and the calendar shows only those events; switch months to see the whole year. Each month also has its own page with an overview of where to go, and every country page lists holidays, festivals, sights and World Heritage sites month by month.</p>
     <p>Public holidays follow official government calendars, festivals come from organisers and tourism boards first, and seasonal picks link to their sources. Dates estimated from past years or the lunar or Islamic calendar are marked "approx."; upcoming events are checked every month and updated once organisers confirm them. Spotted a mistake? Use the report button at the bottom of the page.</p>
   </section>`;
+}
+
+// ---------- 全站搜尋的索引（js/search.js 讀取）----------
+// 每筆是 [名稱, 種類, 說明, 網址（相對網站根目錄）, 別名]。種類：c 國家、p 日本都道府縣、H/F/G/S 活動（同月曆的類型）、s 景點與城市。
+// 活動連到互動行事曆的該國該月（英文版有活動頁的連到活動頁），縣與縣內景點連到行事曆的日本該縣，其他國家的景點連到國家頁。
+function searchIndex(D, E, zh) {
+  const X = zh ? D : E;
+  const EN = JSON.parse(readFileSync(join(root, "data", "i18n", "en.json"), "utf8"));
+  const tr = s => (!zh && s && EN[s]) || s;
+  const pre = zh ? "" : "en/", dot = zh ? "・" : ", ";
+  const rn = Object.fromEntries(X.regions.map(r => [r.k, r.n]));
+  const an = Object.fromEntries(X.japan.areas.map(a => [a.k, a.n]));
+  const out = [];
+  for (const [code, c] of Object.entries(X.countries)) {
+    out.push([c.n, "c", rn[c.r], `${pre}c/${code.toLowerCase()}.html`, zh ? EN[c.n] || "" : D.countries[code].n]);
+  }
+  const jp = X.countries.JP.n;
+  for (const [i, p] of X.japan.prefectures.entries()) {
+    const zp = D.japan.prefectures[i];
+    out.push([p.n, "p", `${jp}${dot}${an[p.a]}`, `${pre}?c=JP&p=${p.id}`, zh ? EN[p.n] || "" : zp.n]);
+    for (const s of zp.s) out.push([tr(s), "s", `${jp}${dot}${p.n}`, `${pre}?c=JP&p=${p.id}`, ""]);
+  }
+  for (const [code, c] of Object.entries(X.countries)) {
+    if (code === "JP") continue; // 日本的景點已經依縣列出
+    for (const s of c.s) out.push([s, "s", c.n, `${pre}c/${code.toLowerCase()}.html`, ""]);
+  }
+  X.evs.forEach(e => {
+    const sp = span(e), c = X.countries[e.c];
+    const where = e.p ? `${c.n}${dot}${X.prefName[e.p]}` : c.n;
+    const when = sp ? (zh ? fmtSpan(sp) + (e.a ? "（約）" : "") : fmtSpanEn(sp) + (e.a ? " (approx.)" : "")) : "";
+    const guide = !zh && GUIDE.get(guideKey(e));
+    const url = guide ? `en/e/${guide}.html` : sp ? `${pre}?c=${e.c}&m=${sp.s[0]}` : `${pre}c/${e.c.toLowerCase()}.html`;
+    out.push([e.n, e.t, when ? `${where}${zh ? "・" : " · "}${when}` : where, url]);
+  });
+  // 同名又連到同一頁的只留一筆（例如同一景點列在兩個地方）
+  const seen = new Set();
+  const uniq = out.filter(r => { const k = r[0] + "|" + r[3]; return !seen.has(k) && seen.add(k); });
+  return JSON.stringify(uniq.map(r => r[4] ? r : r.slice(0, 4))) + "\n";
 }
 
 function indexLinks(D) {
@@ -919,12 +965,16 @@ export function build() {
   const nC = Object.keys(D.countries).length;
   const reI = /(<!-- seo:intro -->)[\s\S]*?(<!-- \/seo:intro -->)/;
   if (!reI.test(index)) throw new Error("index.html 缺少 <!-- seo:intro --> 標記");
-  files["index.html"] = index.replace(reI, `$1\n  ${introHTML(D)}\n  $2`).replace(re, `$1\n  ${indexLinks(D)}\n  $2`).replace(reS, `$1${supportHTML()}$2`)
+  const reB = /(<!-- search -->)[\s\S]*?(<!-- \/search -->)/;
+  if (!reB.test(index)) throw new Error("index.html 缺少 <!-- search --> 標記");
+  files["index.html"] = index.replace(reB, `$1${searchBox(true)}$2`).replace(reI, `$1\n  ${introHTML(D)}\n  $2`).replace(re, `$1\n  ${indexLinks(D)}\n  $2`).replace(reS, `$1${supportHTML()}$2`)
     .replace(/<head>[\s\S]*?<\/head>/, h => h.replace(/\d+ 國/g, `${nC} 國`))
     .replace(/(<link rel="canonical" href="[^"]*">)(\n<link rel="alternate"[^\n]*){0,3}/, `$1\n${hreflang("", "en/")}`)
     .replace(/(<meta http-equiv="Content-Security-Policy" content=")([^"]*)(">)/, (_, a, csp, b) => a + withTp(cspFor(csp)) + b)
     .replace(/(<!-- ads:head -->)[\s\S]*?(<!-- \/ads:head -->)/, `$1${gaScript()}${adsenseScript()}${tpScript()}$2`);
   files["en/index.html"] = englishIndex(files["index.html"], E, nC);
+  files["data/search-zh.json"] = searchIndex(D, E, true);
+  files["data/search-en.json"] = searchIndex(D, E, false);
   return files;
 }
 
