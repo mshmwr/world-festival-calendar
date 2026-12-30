@@ -382,11 +382,14 @@ const md = s => s.split("-").map(Number).join("/");
 const diffTxt = n => n < 0 ? `早 ${-n} 天` : n > 0 ? `晚 ${n} 天` : "和平年相同";
 function sakuraPage(D, S) {
   const F = S.forecast, pn = id => D.prefName[id];
+  // 連到互動行事曆的日本該縣（?p=），m 帶開花月份
+  const prefA = (id, m, text = pn(id)) => `<a href="?c=JP&amp;p=${id}${m ? `&amp;m=${m}` : ""}">${esc(text)}</a>`;
+  const mon = s => Number(s.split("-")[0]);
   const host = u => esc(new URL(u).hostname.replace(/^www\./, ""));
   const srcA = us => us.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${host(u)}</a>`).join("、");
   const pubD = F.published.split("-").map(Number), nextD = F.next.split("-").map(Number);
   const cities = F.cities;
-  const table = `<table class="fc"><thead><tr><th scope="col">城市</th><th scope="col">開花</th><th scope="col">滿開</th><th scope="col">開花和平年比</th></tr></thead><tbody>${cities.map(c => `<tr><th scope="row">${esc(c.n)}<small>（${esc(pn(c.p))}）</small></th><td>${md(c.b)} 前後</td><td>${md(c.f)} 前後</td><td>${diffTxt(c.bd)}</td></tr>`).join("")}</tbody></table>`;
+  const table = `<table class="fc"><thead><tr><th scope="col">城市</th><th scope="col">開花</th><th scope="col">滿開</th><th scope="col">開花和平年比</th></tr></thead><tbody>${cities.map(c => `<tr><th scope="row">${esc(c.n)}<small>（${prefA(c.p, mon(c.b))}）</small></th><td>${md(c.b)} 前後</td><td>${md(c.f)} 前後</td><td>${diffTxt(c.bd)}</td></tr>`).join("")}</tbody></table>`;
   const evs = D.evs.filter(e => e.p && isSakura(e.n)).map(e => ({ ...e, span: span(e) })).filter(e => e.span).sort((a, b) => sortKey(a.span) - sortKey(b.span));
   const seen = new Set();
   const picks = [1, 2, 3, 4, 5].flatMap(m => (D.picks[m]?.JP || []).filter(it => isSakura(it.n)).map(it => ({ ...it, m })))
@@ -396,9 +399,9 @@ function sakuraPage(D, S) {
   const body = `<p class="cta"><a href="c/jp.html#m3">日本 3 月推薦行程 →</a></p>
 <section><p>${esc(F.by)}在 ${pubD[0]} 年 ${pubD[1]}/${pubD[2]} 發布 ${YEAR} 年${esc(F.round)}櫻花開花與滿開預測：最早開的是${esc(first.n)}，約 ${md(first.b)} 開花、${md(first.f)} 滿開；最晚的是${esc(last.n)}，約 ${md(last.b)} 開花。${esc(F.trend)}下一次更新是 ${nextD[1]}/${nextD[2]}，預測會隨天氣修正，出發前請再確認最新預測。<small class="src">來源：${srcA(F.src)}</small></p></section>
 <section><h2 id="forecast">${YEAR} 年櫻花開花預測（染井吉野櫻）</h2>${table}<p><small>${esc(S.defs.x)} 來源：${srcA(S.defs.src)}</small></p></section>
-<section><h2 id="early">1～2 月先開的早櫻</h2><ul class="evs">${S.early.map(e => `<li><b>${esc(e.n)}</b>（${esc(pn(e.p))}）：${esc(e.x)} <small class="src">來源：${srcA(e.src)}</small></li>`).join("")}</ul></section>
-<section><h2 id="spots">各城市的賞櫻名所</h2><p>依預測開花日由早到晚排列。</p>${spotCities.map(c => `<h3>${esc(c.n)}<small>（${esc(pn(c.p))}，約 ${md(c.b)} 開花、${md(c.f)} 滿開）</small></h3><ul class="evs">${S.spots[c.p].map(([n, x]) => `<li><b>${esc(n)}</b>：${esc(x)}</li>`).join("")}</ul>`).join("")}<p><small>名所資料來源：${srcA(S.spotsSrc)}</small></p></section>
-${evs.length ? `<section><h2 id="festivals">各縣櫻花祭與花季（${YEAR} 年）</h2><ul class="evs">${evs.map(x => evLi(x, `（${esc(pn(x.p))}）`)).join("")}</ul></section>` : ""}
+<section><h2 id="early">1～2 月先開的早櫻</h2><ul class="evs">${S.early.map(e => `<li><b>${esc(e.n)}</b>（${prefA(e.p)}）：${esc(e.x)} <small class="src">來源：${srcA(e.src)}</small></li>`).join("")}</ul></section>
+<section><h2 id="spots">各城市的賞櫻名所</h2><p>依預測開花日由早到晚排列。點城市名稱可以在互動行事曆打開該縣，看更多景點和當月祭典。</p>${spotCities.map(c => `<h3>${prefA(c.p, mon(c.b), c.n)}<small>（${esc(pn(c.p))}，約 ${md(c.b)} 開花、${md(c.f)} 滿開）</small></h3><ul class="evs">${S.spots[c.p].map(([n, x]) => `<li><b>${esc(n)}</b>：${esc(x)}</li>`).join("")}</ul>`).join("")}<p><small>名所資料來源：${srcA(S.spotsSrc)}</small></p></section>
+${evs.length ? `<section><h2 id="festivals">各縣櫻花祭與花季（${YEAR} 年）</h2><ul class="evs">${evs.map(x => evLi(x, `（${prefA(x.p, x.span.s[0])}）`)).join("")}</ul></section>` : ""}
 ${picks.length ? `<section><h2 id="tours">旅行社推薦的日本賞櫻行程</h2><p>台灣旅行社 1～5 月主推的日本賞櫻行程，依熱門程度標星：</p><ul class="picks">${picks.map(it => pickLi(it, D.sourceNames, `（<a href="c/jp.html#m${it.m}">${it.m} 月</a>${it.p ? `・${esc(pn(it.p))}` : ""}）`)).join("")}</ul></section>` : ""}
 <section><h2 id="book">預訂賞櫻行程</h2><p>Klook 依城市整理的賞櫻相關行程，有一日遊、和服租借等；部分是一般觀光行程，預訂前請看行程說明有沒有包含賞櫻景點。</p><ul>${S.book.map(b => { const l = affLink(b.u); return `<li><a href="${esc(l.href)}" rel="nofollow noopener${l.sponsored ? " sponsored" : ""}" target="_blank">${esc(b.n)}</a></li>`; }).join("")}</ul></section>
 <p>日本各縣的景點、祭典與全年體驗，請看<a href="c/jp.html">日本頁面</a>或<a href="?c=JP&amp;m=3">互動行事曆的日本專區</a>。</p>`;

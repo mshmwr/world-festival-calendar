@@ -88,6 +88,10 @@ check("頁面無橫向捲動（手機）", await m.evaluate(() => document.docum
 const deep = await open(1300, 1000, "light", page_url + "?c=FR&m=7");
 await deep.waitForFunction(() => window.app && document.querySelectorAll("#map path").length > 100);
 check("網址參數 ?c=FR&m=7 開在法國 7 月", await deep.evaluate(() => app.st.country === "FR" && app.st.m === 6 && document.querySelector("#side").textContent.includes("法國")));
+// 櫻花季頁的城市連結會帶 ?p= 開在日本該縣
+const dp = await open(1300, 1000, "light", page_url + "?c=JP&p=13&m=3");
+await dp.waitForFunction(() => window.app && document.querySelectorAll("#map path").length > 100);
+check("網址參數 ?c=JP&p=13&m=3 開在東京都 3 月", await dp.evaluate(() => app.st.country === "JP" && app.st.pref === "13" && app.st.m === 2 && document.querySelector("#pref").textContent.includes("東京都")));
 
 // 靜態國家頁：不需要 JavaScript 也看得到內容
 const sp = await browser.newPage({ javaScriptEnabled: false });
