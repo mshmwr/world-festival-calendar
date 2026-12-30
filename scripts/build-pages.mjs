@@ -113,7 +113,7 @@ ${lds}
 </head>
 <body>
 <div class="wrap" id="top">
-${en ? `<p class="lang"><a href="${up}${en}" hreflang="en" lang="en">English</a></p>` : ""}<nav class="crumb" aria-label="導覽路徑">${crumbs.map(([n, p], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${up}${p}">${esc(n)}</a>`).join(" › ")}</nav>
+${en ? `<p class="lang"><a href="${up}${en}" hreflang="en" lang="en">English</a></p>` : ""}<nav class="crumb" aria-label="導覽路徑">${crumbs.map(([n, p], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${up + p || "./"}">${esc(n)}</a>`).join(" › ")}</nav>
 <header>
 <h1>${esc(h1)}</h1>
 <p class="lead">${esc(lead)}</p>
@@ -124,7 +124,7 @@ ${body}
 <footer>
 ${supportHTML(up)}
 <p>標「約」的日期是依往年慣例或農曆、伊斯蘭曆推算的估計值，以主辦單位當年公告為準。推薦熱門程度：★★★ 多家台灣旅行社排入當月行程或是當月最具代表性的活動，★★ 一兩家旅行社或主要旅遊網站推薦，★ 觀光局或旅遊指南推薦。</p>
-<p><a href="${up}">回到${SITE_NAME}</a></p>
+<p><a href="${up || "./"}">回到${SITE_NAME}</a></p>
 </footer>
 </div>
 </body>
@@ -382,8 +382,8 @@ const md = s => s.split("-").map(Number).join("/");
 const diffTxt = n => n < 0 ? `早 ${-n} 天` : n > 0 ? `晚 ${n} 天` : "和平年相同";
 function sakuraPage(D, S) {
   const F = S.forecast, pn = id => D.prefName[id];
-  // 連到互動行事曆的日本該縣（?p=），m 帶開花月份
-  const prefA = (id, m, text = pn(id)) => `<a href="?c=JP&amp;p=${id}${m ? `&amp;m=${m}` : ""}">${esc(text)}</a>`;
+  // 連到互動行事曆的日本該縣（?p=），m 帶開花月份；本頁在根目錄，要寫 ./ 才會連到首頁而不是本頁
+  const prefA = (id, m, text = pn(id)) => `<a href="./?c=JP&amp;p=${id}${m ? `&amp;m=${m}` : ""}">${esc(text)}</a>`;
   const mon = s => Number(s.split("-")[0]);
   const host = u => esc(new URL(u).hostname.replace(/^www\./, ""));
   const srcA = us => us.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${host(u)}</a>`).join("、");
@@ -404,7 +404,7 @@ function sakuraPage(D, S) {
 ${evs.length ? `<section><h2 id="festivals">各縣櫻花祭與花季（${YEAR} 年）</h2><ul class="evs">${evs.map(x => evLi(x, `（${prefA(x.p, x.span.s[0])}）`)).join("")}</ul></section>` : ""}
 ${picks.length ? `<section><h2 id="tours">旅行社推薦的日本賞櫻行程</h2><p>台灣旅行社 1～5 月主推的日本賞櫻行程，依熱門程度標星：</p><ul class="picks">${picks.map(it => pickLi(it, D.sourceNames, `（<a href="c/jp.html#m${it.m}">${it.m} 月</a>${it.p ? `・${esc(pn(it.p))}` : ""}）`)).join("")}</ul></section>` : ""}
 <section><h2 id="book">預訂賞櫻行程</h2><p>Klook 依城市整理的賞櫻相關行程，有一日遊、和服租借等；部分是一般觀光行程，預訂前請看行程說明有沒有包含賞櫻景點。</p><ul>${S.book.map(b => { const l = affLink(b.u); return `<li><a href="${esc(l.href)}" rel="nofollow noopener${l.sponsored ? " sponsored" : ""}" target="_blank">${esc(b.n)}</a></li>`; }).join("")}</ul></section>
-<p>日本各縣的景點、祭典與全年體驗，請看<a href="c/jp.html">日本頁面</a>或<a href="?c=JP&amp;m=3">互動行事曆的日本專區</a>。</p>`;
+<p>日本各縣的景點、祭典與全年體驗，請看<a href="c/jp.html">日本頁面</a>或<a href="./?c=JP&amp;m=3">互動行事曆的日本專區</a>。</p>`;
   return page({
     path: "japan-sakura.html",
     title: `${YEAR} 日本櫻花季：開花預測、賞櫻名所與櫻花祭｜${SITE_NAME}`,
