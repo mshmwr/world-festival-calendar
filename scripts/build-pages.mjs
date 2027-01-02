@@ -4,11 +4,26 @@
 // 用法：node scripts/build-pages.mjs        改過 data/ 之後執行，再 commit 產生的檔案
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
-
-export const SITE = "https://mshmwr.github.io/";
-export const SITE_NAME = "環球節慶行事曆";
-// 贊助、廣告、聯盟行銷的設定在 js/site-config.js
+// 贊助、廣告、聯盟行銷、網站網址的設定在 js/site-config.js
 import { SITE_CONFIG, HAS_AFFILIATE, AFFILIATE_NOTE, affLink, cspFor, adsenseScript, gaScript, withTp, tpScript } from "../js/site-config.js";
+export const SITE = SITE_CONFIG.site;
+export const SITE_NAME = "環球節慶行事曆";
+// GitHub Pages 以外的主機（Cloudflare Pages）會把 /about.html 轉到 /about，所以對外網址不帶 .html
+export const CLEAN_URLS = !new URL(SITE).hostname.endsWith(".github.io");
+// 站內路徑（例如 "c/jp.html"、"en/index.html"）→ 對外的完整網址
+export const cleanPath = p => {
+  const q = p.replace(/(^|\/)index\.html$/, "$1");
+  return CLEAN_URLS ? q.replace(/\.html$/, "") : q;
+};
+export const pageUrl = p => SITE + cleanPath(p);
+const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// 產生的檔案最後都經過這裡：舊網址換成 SITE；CLEAN_URLS 時 SITE 底下的 .html 網址改成不帶 .html
+// （只改完整網址：canonical、hreflang、og:url、sitemap、結構化資料；站內相對連結不動，主機會自動轉址）
+function finalizeUrls(s) {
+  for (const old of SITE_CONFIG.oldSites || []) if (old !== SITE) s = s.split(old).join(SITE);
+  if (!CLEAN_URLS) return s;
+  return s.replace(new RegExp(escRe(SITE) + "([\\w./-]*\\.html)", "g"), (_, p) => pageUrl(p));
+}
 export const SUPPORT_URL = SITE_CONFIG.support;
 const supportHTML = (up = "") => (SUPPORT_URL ? `<div class="support"><p>這個行事曆免費使用。如果它幫你排好了旅行，歡迎請我喝杯咖啡，支持資料持續更新。</p><a class="kofi" href="${SUPPORT_URL}" target="_blank" rel="noopener">☕ 在 Ko-fi 請我喝杯咖啡</a></div>` : "")
   + `<p class="legal">${SITE_CONFIG.reportEndpoint ? `<button type="button" class="report" data-report="${SITE_CONFIG.reportEndpoint}">📮 回報錯誤或建議</button>　` : ""}${HAS_AFFILIATE ? AFFILIATE_NOTE + " " : ""}<a href="${up}christmas-markets.html">聖誕市集一覽</a>　<a href="${up}japan-sakura.html">日本櫻花季</a>　<a href="${up}tools.html">旅遊實用工具</a>　<a href="${up}about.html">關於本站</a>　<a href="${up}contact.html">聯絡我們</a>　<a href="${up}privacy.html">隱私權政策</a></p>`
@@ -281,7 +296,7 @@ function privacyPage() {
   const body = `<section><h2>本站蒐集的資料</h2>
 <p>本站是靜態網站，沒有會員、表單或留言功能，不會要求你提供姓名、電子郵件等個人資料，也沒有自己的伺服器記錄你的瀏覽行為。</p>
 <p>網站會在你的瀏覽器（localStorage）記住你選的類型篩選，這些資料只存在你的裝置上，不會傳給任何人；清除瀏覽器資料即可刪除。</p></section>
-<section><h2>網站託管</h2><p>本站由 GitHub Pages 託管。GitHub 為了提供服務與維護安全，可能會記錄造訪者的 IP 位址等連線資料，詳見 <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub 隱私權聲明</a>。主頁使用 Google Fonts 載入字型，Google 會收到你的 IP 位址，詳見 <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google 隱私權政策</a>。</p></section>
+<section><h2>網站託管</h2><p>本站由 Cloudflare Pages 託管。Cloudflare 為了提供服務與維護安全，可能會記錄造訪者的 IP 位址等連線資料，詳見 <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank">Cloudflare 隱私權政策</a>。主頁使用 Google Fonts 載入字型，Google 會收到你的 IP 位址，詳見 <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google 隱私權政策</a>。</p></section>
 <section><h2>廣告與 Cookie</h2>
 <p>${ads ? "本站使用 Google AdSense 顯示廣告。" : "本站未來可能使用 Google AdSense 顯示廣告。"}Google 等第三方廣告供應商會使用 Cookie，依據你先前造訪本站或其他網站的紀錄放送廣告。Google 使用廣告 Cookie，讓它和合作夥伴能依你造訪本站及網路上其他網站的情形放送廣告。</p>
 <p>你可以到 <a href="https://adssettings.google.com/" rel="noopener" target="_blank">Google 廣告設定</a> 停用個人化廣告，或到 <a href="https://www.aboutads.info/" rel="noopener" target="_blank">aboutads.info</a> 停用第三方廣告供應商的個人化廣告 Cookie。Google 如何使用這些資料，請見 <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">Google 如何使用合作夥伴網站的資訊</a>。</p></section>
@@ -956,7 +971,7 @@ export function build() {
   files["japan-sakura.html"] = sakuraPage(D, read("sakura.json"));
   files["sitemap.xml"] = sitemap(["", ...MONTHS.map(m => `m/${m}.html`), ...Object.keys(D.countries).map(k => `c/${k.toLowerCase()}.html`), "privacy.html", "about.html", "contact.html", "tools.html", "christmas-markets.html", "japan-sakura.html",
     "en/", "en/about.html", "en/contact.html", "en/tools.html", "en/christmas-markets.html", "en/e/", ...MONTHS.map(m => `en/m/${m}.html`), ...Object.keys(D.countries).map(k => `en/c/${k.toLowerCase()}.html`)]);
-  const index = readFileSync(join(root, "index.html"), "utf8");
+  const index = finalizeUrls(readFileSync(join(root, "index.html"), "utf8"));
   const re = /(<!-- seo:links -->)[\s\S]*?(<!-- \/seo:links -->)/;
   if (!re.test(index)) throw new Error("index.html 缺少 <!-- seo:links --> 標記");
   const reS = /(<!-- support -->)[\s\S]*?(<!-- \/support -->)/;
@@ -975,6 +990,10 @@ export function build() {
   files["en/index.html"] = englishIndex(files["index.html"], E, nC);
   files["data/search-zh.json"] = searchIndex(D, E, true);
   files["data/search-en.json"] = searchIndex(D, E, false);
+  // 網站根目錄的 ads.txt（AdSense）與 robots.txt
+  if (SITE_CONFIG.adsense) files["ads.txt"] = `google.com, ${SITE_CONFIG.adsense.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`;
+  files["robots.txt"] = `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`;
+  for (const p of Object.keys(files)) files[p] = finalizeUrls(files[p]);
   return files;
 }
 

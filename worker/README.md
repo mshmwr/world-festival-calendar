@@ -18,4 +18,4 @@
 
 ## 防濫用
 
-只接受來自 `https://mshmwr.github.io` 的請求、限制欄位長度與格式、有機器人用的隱藏蜜罐欄位。若之後遇到灌水，可以在 Cloudflare 對這個 Worker 加上「速率限制規則」或 Turnstile 驗證。
+只接受來自網站（`report.js` 的 `ALLOWED_ORIGINS`：`https://festivalcal.pages.dev` 與舊網址 `https://mshmwr.github.io`）的請求、限制欄位長度與格式、有機器人用的隱藏蜜罐欄位。若之後遇到灌水，可以在 Cloudflare 對這個 Worker 加上「速率限制規則」或 Turnstile 驗證。
