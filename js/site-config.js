@@ -1,6 +1,12 @@
 // 網站營運設定：贊助、Google AdSense、聯盟行銷。瀏覽器（js/components.js）和 scripts/build-pages.mjs 共用。
 // 改完執行 npm run build，再 commit 推送。
 export const SITE_CONFIG = {
+  // 網站的正式網址（結尾要有 /）。canonical、hreflang、sitemap、og:url、結構化資料都用這個網址產生，
+  // 換網址只要改這一行，再執行 npm run build。
+  site: "https://festivalcal.pages.dev/",
+  // 以前用過的網址：build 會把手寫頁面（index.html）裡的舊網址換成 site，
+  // scripts/make-redirects.mjs 會替舊網址產生轉址頁
+  oldSites: ["https://mshmwr.github.io/"],
   // 贊助按鈕連結；空白就不顯示
   support: "https://ko-fi.com/mshmwr",
   // 公開的聯絡信箱（顯示在「聯絡我們」、「關於本站」、隱私權政策）
@@ -8,7 +14,7 @@ export const SITE_CONFIG = {
   // 「回報錯誤或建議」表單的後台網址（Cloudflare Worker，程式在 worker/report.js）；空白就不顯示回報按鈕
   reportEndpoint: "https://festival-report.mshmwr20.workers.dev",
   // Google AdSense 發布商 ID，例如 "ca-pub-1234567890123456"；空白就不載入廣告。
-  // 填好後還要把 ads.txt 放到 https://mshmwr.github.io/ads.txt（或自訂網域的根目錄）。
+  // build 會依這個 ID 產生網站根目錄的 ads.txt。
   adsense: "ca-pub-5782421020035365",
   // Google Analytics 4 評估 ID，例如 "G-ABC123XYZ"；空白就不載入
   ga: "G-2N38R93PEQ",

@@ -2,7 +2,7 @@
 import worker, { validate, notionPage } from "../worker/report.js";
 let failed = 0;
 const check = (name, ok) => { if (!ok) { failed++; console.log(`FAIL ${name}`); } };
-const ORIGIN = "https://mshmwr.github.io";
+const ORIGIN = "https://festivalcal.pages.dev";
 const env = { NOTION_TOKEN: "secret-test", NOTION_DATA_SOURCE_ID: "ds-123" };
 const calls = [];
 globalThis.fetch = async (url, init) => { calls.push({ url, init }); return new Response("{}", { status: 200 }); };
@@ -16,11 +16,11 @@ check("外站的頁面網址不記錄", validate({ content: "日期錯了喔喔"
 const long = notionPage(validate({ content: "字".repeat(300) }).data, "ds");
 check("標題截到 80 字、完整內容放詳細說明", long.properties["回報內容"].title[0].text.content.length === 80 && long.properties["詳細說明"].rich_text[0].text.content.length === 300);
 
-let r = await post({ content: "札幌雪祭 2027 年日期是 2/4～2/11", type: "日期錯誤", place: "日本・札幌雪祭", source: "https://www.snowfes.com/", email: "a@b.co", page: ORIGIN + "/world-festival-calendar/c/jp.html" });
+let r = await post({ content: "札幌雪祭 2027 年日期是 2/4～2/11", type: "日期錯誤", place: "日本・札幌雪祭", source: "https://www.snowfes.com/", email: "a@b.co", page: ORIGIN + "/c/jp" });
 const sent = JSON.parse(calls[0]?.init.body || "{}");
 check("正常回報寫進 Notion", r.status === 200 && calls.length === 1 && calls[0].url === "https://api.notion.com/v1/pages"
   && calls[0].init.headers.Authorization === "Bearer secret-test" && sent.parent.data_source_id === "ds-123"
-  && sent.properties["類型"].select.name === "日期錯誤" && sent.properties["來源網址"].url === "https://www.snowfes.com/" && sent.properties["回報頁面"].url.endsWith("/c/jp.html"));
+  && sent.properties["類型"].select.name === "日期錯誤" && sent.properties["來源網址"].url === "https://www.snowfes.com/" && sent.properties["回報頁面"].url.endsWith("/c/jp"));
 check("回應允許網站跨來源讀取", r.headers.get("Access-Control-Allow-Origin") === ORIGIN);
 calls.length = 0;
 r = await post({ content: "札幌雪祭日期錯了" }, "https://evil.example");

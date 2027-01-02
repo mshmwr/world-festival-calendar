@@ -2,7 +2,7 @@
 
 60 多個國家的國定假日、祭典活動與最佳旅遊季節，附景點、自然景色與世界遺產；日本另有 47 都道府縣專區。
 
-線上版：https://mshmwr.github.io/
+線上版：https://festivalcal.pages.dev/
 
 ## 功能
 
@@ -96,7 +96,7 @@ npm run dev        # 開啟 http://localhost:8000/
 
 主頁網址可以帶參數：`?c=JP` 開在日本、`?m=7` 開在 7 月（今年已過就開明年），可以一起用，例如 `?c=FR&m=7`。
 
-網站在網域根目錄，`robots.txt`（在 mshmwr.github.io 儲存庫）指向 `https://mshmwr.github.io/sitemap.xml`。Google Search Console 請用網址前綴資源 `https://mshmwr.github.io/`，驗證後提交 `sitemap.xml`。根目錄的 `google0c6ad999e91924d9.html`（舊資源）與 `google818295728ff128ad.html`（`https://mshmwr.github.io/` 資源）是 Search Console 的擁有權驗證檔，刪掉會失去驗證，請保留。舊網址的轉址頁（gh-pages）也附一份 `sitemap.xml`，列出相同頁面的舊網址，讓舊資源提交的 sitemap 能被擷取、Google 能找到轉址；由 `scripts/make-redirects.mjs` 依根目錄 sitemap 產生。sitemap 只放可索引的頁面，`en/e/` 的英文活動頁設成 noindex，不列入。
+網站網址設定在 `js/site-config.js` 的 `site`，canonical、hreflang、og:url、結構化資料、`sitemap.xml`、`robots.txt`、`ads.txt` 都由 build 依這個網址產生；換網址只要改這一行再 `npm run build`，舊網址加進 `oldSites`。不在 GitHub Pages 上時，對外網址不帶 `.html`（Cloudflare Pages 會把 `/about.html` 轉到 `/about`），站內相對連結維持 `.html`，由主機自動轉址。Google Search Console 請用網址前綴資源（新網址），驗證後提交 `sitemap.xml`。根目錄的 `google0c6ad999e91924d9.html`、`google818295728ff128ad.html` 是舊網址資源的擁有權驗證檔，只放在舊網址的轉址頁，刪掉會失去驗證，請保留。舊網址的轉址頁也附一份 `sitemap.xml`，列出相同頁面的舊網址，讓舊資源提交的 sitemap 能被擷取、Google 能找到轉址；由 `scripts/make-redirects.mjs` 依 sitemap 產生。sitemap 只放可索引的頁面，`en/e/` 的英文活動頁設成 noindex，不列入。
 
 ## 資訊安全
 
@@ -104,7 +104,7 @@ npm run dev        # 開啟 http://localhost:8000/
 - `index.html` 與所有靜態頁都有內容安全政策（CSP）：只允許執行網站自己的程式，樣式與字型只允許 Google Fonts，資料只從網站本身讀取。**改了 `index.html` 裡的內嵌 `<script>` 時，要重新計算 CSP 裡的 `sha256-…` 雜湊**，否則那段程式會被擋下（`npm test` 會檢查出來）。
 - 使用者輸入的搜尋文字一律跳脫後才放進畫面；推薦來源網址在資料檢查時限定 `https://`。
 - `npm run dev` 的本機伺服器只聽 127.0.0.1，不提供專案以外的檔案，也不提供 `.git` 等隱藏檔案。
-- GitHub Pages 無法自訂 HTTP 標頭，所以 `X-Frame-Options`、HSTS 這類設定沒辦法加；github.io 本身已強制 HTTPS。
+- 網站目前沒有自訂 HTTP 標頭；Cloudflare Pages 之後可以用 `_headers` 檔加上 `X-Frame-Options` 等設定。
 
 ## 測試
 
@@ -124,15 +124,20 @@ npm test
 
 ## 部署
 
-網站放在使用者網站 [mshmwr/mshmwr.github.io](https://github.com/mshmwr/mshmwr.github.io) 的根目錄（https://mshmwr.github.io/），讓 AdSense 與搜尋引擎審查的網域首頁就是行事曆本身。本專案的 `gh-pages` 分支只放舊網址（`/world-festival-calendar/…`）的轉址頁。更新網站時：
+網站放在 Cloudflare Pages（https://festivalcal.pages.dev/），連接本儲存庫，推送 `main` 後自動建置：
+
+- 建置指令：`node scripts/make-dist.mjs`（只把公開檔案複製到 `dist/`，原始碼、測試、說明文件不公開）
+- 建置輸出目錄：`dist`
+- 環境變數 `SKIP_DEPENDENCY_INSTALL` = `1`（建置不需要安裝套件）
+
+更新網站時：
 
 ```bash
 npm run build && npm test
-git push origin main
-bash scripts/deploy.sh   # 複製公開檔案到 ../mshmwr.github.io 並推送，再重建 gh-pages 的轉址頁
+git push origin main     # Cloudflare Pages 自動部署
 ```
 
-約一分鐘後生效。`ads.txt`、`robots.txt`、`apple-touch-icon.png` 只放在 mshmwr.github.io 儲存庫，部署不會覆蓋。
+舊網址 https://mshmwr.github.io/ 與更早的 https://mshmwr.github.io/world-festival-calendar/ 只放轉址頁。新增或刪除頁面後，執行 `bash scripts/deploy.sh` 更新轉址頁（把 [mshmwr/mshmwr.github.io](https://github.com/mshmwr/mshmwr.github.io) clone 在本專案旁邊）：根目錄儲存庫整個換成轉址頁，本專案有 `gh-pages` 分支時也一起更新。GitHub Pages 不能設 301 轉址，轉址頁用 canonical 加 meta refresh。
 
 ## 資料說明
 

@@ -2,7 +2,8 @@
 // 這個程式本身不儲存任何資料；Notion 金鑰只存在 Worker 的密鑰設定（NOTION_TOKEN），不在網站或 repo 裡。
 // GET /stats 只回傳筆數（過去 24 小時新增、待處理），給每日提醒排程使用，不含任何回報內容。
 // 部署方式見 worker/README.md。
-const ALLOWED_ORIGINS = ["https://mshmwr.github.io"];
+// 新網址放第一個；舊網址保留到轉址頁不再有人使用為止
+const ALLOWED_ORIGINS = ["https://festivalcal.pages.dev", "https://mshmwr.github.io"];
 export const TYPES = ["日期錯誤", "資料錯誤", "建議新增活動或國家", "網站問題", "其他"];
 const NOTION_VERSION = "2025-09-03";
 

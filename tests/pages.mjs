@@ -1,7 +1,7 @@
 // 檢查 scripts/build-pages.mjs 產生的靜態頁面是最新的，而且每頁都有搜尋引擎需要的基本標記
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname, normalize } from "node:path";
-import { build, SITE, SUPPORT_URL } from "../scripts/build-pages.mjs";
+import { build, SITE, SUPPORT_URL, pageUrl } from "../scripts/build-pages.mjs";
 import { withAds, affLink, SITE_CONFIG } from "../js/site-config.js";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -25,7 +25,7 @@ for (const [p, s] of Object.entries(files)) {
   if (!title) fail(p, "缺少 <title>");
   if (!desc) fail(p, "缺少 meta description");
   else if (desc.length > (p.startsWith("en/") ? 160 : 120)) fail(p, `meta description 太長（${desc.length} 字）`);
-  if (canon !== SITE + (p.endsWith("index.html") ? p.slice(0, -"index.html".length) : p)) fail(p, `canonical 不正確：${canon}`);
+  if (canon !== pageUrl(p)) fail(p, `canonical 不正確：${canon}`);
   if ((s.match(/<h1[\s>]/g) || []).length !== 1) fail(p, "應該剛好有一個 <h1>");
   if (!s.includes('property="og:image"')) fail(p, "缺少 og:image");
   if (!s.includes('http-equiv="Content-Security-Policy"')) fail(p, "缺少內容安全政策（CSP）");
@@ -57,7 +57,7 @@ const locs = [...files["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g)].map(m =>
 // 設成 noindex 的頁面（英文活動頁）不放進 sitemap
 const noindex = p => files[p].includes('<meta name="robots" content="noindex');
 const pages = Object.keys(files).filter(p => p.endsWith(".html") && p !== "index.html" && !noindex(p));
-for (const p of Object.keys(files).filter(p => p.endsWith(".html") && noindex(p))) if (locs.includes(SITE + p)) fail("sitemap.xml", `noindex 的頁面不該列入：${p}`);
+for (const p of Object.keys(files).filter(p => p.endsWith(".html") && noindex(p))) if (locs.includes(pageUrl(p))) fail("sitemap.xml", `noindex 的頁面不該列入：${p}`);
 if (locs.length !== pages.length + 1) fail("sitemap.xml", `應有 ${pages.length + 1} 個網址，實際 ${locs.length} 個`);
 if (!existsSync(join(root, "og.png"))) fail("og.png", "分享圖不存在，請執行 node scripts/make-og.mjs");
 
