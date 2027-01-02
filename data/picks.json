@@ -254,6 +254,9 @@
         {"n":"波斯灣郵輪（杜拜・杜哈・巴林）","pop":2,"x":"冬季限定的波斯灣郵輪航線，一次停靠阿聯酋、卡達、巴林。","src":["https://tour.settour.com.tw/product/GFG0000024307","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001914/DXBMSC-02"]},
         {"n":"內陸海沙漠衝沙","pop":1,"x":"沙丘直接連到海灣的內陸海，冬季是最適合的季節。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab"]}
       ],
+      "AM": [
+        {"n":"葉里溫冬季與 1/6 亞美尼亞聖誕","pop":1,"x":"1 月寒冷、遊客少；亞美尼亞使徒教會在 1/6 慶祝聖誕節。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
+      ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"1 月巴庫寒冷有風，偶爾下雪，遊客少。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]}
       ],
@@ -507,6 +510,9 @@
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"2 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]},
         {"n":"波斯灣郵輪（杜拜・杜哈・巴林）","pop":2,"x":"冬季限定的波斯灣郵輪航線，一次停靠阿聯酋、卡達、巴林。","src":["https://tour.settour.com.tw/product/GFG0000024307","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001914/DXBMSC-02"]}
       ],
+      "AM": [
+        {"n":"特倫德茲節（Trndez）","pop":1,"x":"2 月中旬教堂點起篝火，情侶跳過火堆祈福；也適合到察赫卡佐爾滑雪。","src":["https://armenia.travel/articles/festivals-in-armenia/","https://theculturetrip.com/europe/armenia/articles/when-is-the-best-time-of-year-to-visit-armenia"]}
+      ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"2 月仍然寒冷，適合室內博物館與地毯博物館。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]}
       ],
@@ -740,6 +746,9 @@
       "QA": [
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"3 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]}
       ],
+      "AM": [
+        {"n":"葉里溫與加尼神廟早春","pop":1,"x":"3 月仍偏冷，遊客少，適合以葉里溫為據點參觀博物館與近郊神廟。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
+      ],
       "AZ": [
         {"n":"新年節（Novruz）","pop":1,"x":"3/20 前後全國放假約一週，巴庫老城有篝火、跳火堆和傳統甜點，是亞塞拜然最熱鬧的時候。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848"]},
         {"n":"戈布斯坦岩畫與泥火山","pop":1,"x":"巴庫近郊一日遊，世界遺產岩畫加上泥火山、燃燒之山。","src":["https://activity.eztravel.com.tw/detail/TKNKL-127711","https://go.liontravel.com/zh-tw/destination/azerbaijan-7848"]}
@@ -969,6 +978,9 @@
       "QA": [
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"4 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]}
       ],
+      "AM": [
+        {"n":"葉里溫春季與 4/24 紀念日","pop":1,"x":"春天氣溫回升；4/24 是種族滅絕紀念日，民眾到紀念館獻花。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
+      ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"4 月春暖，巴庫濱海大道和老城最舒服的季節之一。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]},
         {"n":"戈布斯坦岩畫與泥火山","pop":1,"x":"巴庫近郊一日遊，世界遺產岩畫加上泥火山、燃燒之山。","src":["https://activity.eztravel.com.tw/detail/TKNKL-127711","https://go.liontravel.com/zh-tw/destination/azerbaijan-7848"]}
@@ -1197,6 +1209,9 @@
       "QA": [
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"5 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]}
       ],
+      "AM": [
+        {"n":"葉里溫葡萄酒節（Yerevan Wine Days）","pop":1,"x":"5 月氣候溫和、還不到夏天的炎熱，葡萄酒節在市中心街頭舉辦，有品酒、美食和音樂。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://theculturetrip.com/europe/armenia/articles/when-is-the-best-time-of-year-to-visit-armenia"]}
+      ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"5 月氣候舒適，可搭配加巴拉山區。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]},
         {"n":"戈布斯坦岩畫與泥火山","pop":1,"x":"巴庫近郊一日遊，世界遺產岩畫加上泥火山、燃燒之山。","src":["https://activity.eztravel.com.tw/detail/TKNKL-127711","https://go.liontravel.com/zh-tw/destination/azerbaijan-7848"]}
@@ -1413,6 +1428,9 @@
       ],
       "QA": [
         {"n":"杜哈轉機停留","pop":1,"x":"6～9 月高溫常超過 40 度，旅行社幾乎不出團；主要是轉機停留，參觀室內博物館。","src":["https://www.kkday.com/zh-tw/product/804364"]}
+      ],
+      "AM": [
+        {"n":"塔特夫修道院・塔特夫之翼纜車","pop":1,"x":"5 月底到 6 月初是氣候最舒適的時段之一，適合南部山區的修道院和纜車。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
       ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"6 月初夏，巴庫裏海沿岸開始熱鬧。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]},
@@ -1637,6 +1655,9 @@
       "QA": [
         {"n":"杜哈轉機停留","pop":1,"x":"6～9 月高溫常超過 40 度，旅行社幾乎不出團；主要是轉機停留。","src":["https://www.kkday.com/zh-tw/product/804364"]}
       ],
+      "AM": [
+        {"n":"瓦爾達瓦爾潑水節（Vardavar）","pop":1,"x":"7 月常逢潑水節，全城互相潑水消暑；低地炎熱可到 35°C 以上，可轉往塞凡湖或山區。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://armenia.travel/articles/festivals-in-armenia/"]}
+      ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"7 月炎熱，可到北部加巴拉山區避暑。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]}
       ],
@@ -1848,6 +1869,9 @@
       ],
       "QA": [
         {"n":"杜哈轉機停留","pop":1,"x":"6～9 月高溫常超過 40 度，旅行社幾乎不出團；主要是轉機停留。","src":["https://www.kkday.com/zh-tw/product/804364"]}
+      ],
+      "AM": [
+        {"n":"塞凡湖避暑","pop":1,"x":"8 月葉里溫等低地很熱，海拔約 1,900 公尺的塞凡湖是常見的避暑去處。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
       ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"8 月炎熱，巴庫濱海大道晚上最熱鬧。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]}
@@ -2065,6 +2089,9 @@
       ],
       "QA": [
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"9 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]}
+      ],
+      "AM": [
+        {"n":"9/21 獨立紀念日與秋季旅遊","pop":1,"x":"9 月起天氣轉涼，是最推薦的旅遊季節之一；9/21 是獨立紀念日。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
       ],
       "AZ": [
         {"n":"F1 亞塞拜然大獎賽（巴庫）","pop":1,"x":"9/24～9/26，巴庫老城旁的街道賽，週六比賽。","src":["https://www.formula1.com/en/racing/2027"]},
@@ -2286,6 +2313,9 @@
       ],
       "QA": [
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"10 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]}
+      ],
+      "AM": [
+        {"n":"阿雷尼葡萄酒節","pop":1,"x":"10 月初（通常是第一個週六）慶祝葡萄採收，有品酒、音樂與在地美食；10 月氣溫約 9～20°C，有秋葉。","src":["https://armenia.travel/articles/festivals-in-armenia/","https://theculturetrip.com/europe/armenia/articles/when-is-the-best-time-of-year-to-visit-armenia"]}
       ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"10 月秋高氣爽，加巴拉、舍基一帶有秋色。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]},
@@ -2581,6 +2611,9 @@
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"11 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]},
         {"n":"波斯灣郵輪（杜拜・杜哈・巴林）","pop":2,"x":"冬季限定的波斯灣郵輪航線，一次停靠阿聯酋、卡達、巴林。","src":["https://tour.settour.com.tw/product/GFG0000024307","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001914/DXBMSC-02"]}
       ],
+      "AM": [
+        {"n":"葉里溫博物館與料理","pop":1,"x":"11 月轉冷、遊客少，適合逛馬特納達蘭古文獻博物館與品嘗亞美尼亞料理。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
+      ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"11 月轉冷，遊客少。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]}
       ],
@@ -2837,6 +2870,9 @@
         {"n":"卡達國慶日（12/18）","pop":1,"x":"濱海大道遊行與煙火。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab"]},
         {"n":"伊斯蘭藝術博物館・國家博物館・瓦奇夫市集","pop":1,"x":"12 月杜哈白天約 20 多度，適合步行逛博物館和市集；也常作為歐洲、高加索行程的轉機停留。","src":["https://travel.liontravel.com/detail?Platform=APP&normgroupid=83d9666c-a3ec-493a-8c14-d12f6a182eab","https://www.kkday.com/zh-tw/product/804364"]},
         {"n":"波斯灣郵輪（杜拜・杜哈・巴林）","pop":2,"x":"冬季限定的波斯灣郵輪航線，一次停靠阿聯酋、卡達、巴林。","src":["https://tour.settour.com.tw/product/GFG0000024307","https://vacation.eztravel.com.tw/pkgfrn/p/VDR0000001914/DXBMSC-02"]}
+      ],
+      "AM": [
+        {"n":"葉里溫冬季","pop":1,"x":"12 月寒冷，山區可能下雪；以葉里溫市區與近郊一日遊為主。","src":["https://www.lonelyplanet.com/articles/best-time-to-visit-armenia","https://www.advantour.com/armenia/best-time-to-visit.htm"]}
       ],
       "AZ": [
         {"n":"巴庫老城與火焰塔","pop":1,"x":"12 月冬季，巴庫有聖誕和新年燈飾。","src":["https://go.liontravel.com/zh-tw/destination/azerbaijan-7848","https://www.kkday.com/zh-tw/product/792086"]}
