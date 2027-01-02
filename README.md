@@ -128,7 +128,7 @@ npm test
 
 - 建置指令：`node scripts/make-dist.mjs`（只把公開檔案複製到 `dist/`，原始碼、測試、說明文件不公開）
 - 建置輸出目錄：`dist`
-- 環境變數 `SKIP_DEPENDENCY_INSTALL` = `1`（建置不需要安裝套件）
+- 建置不需要任何套件（Cloudflare 會照 package.json 安裝 Playwright 套件，不影響建置）
 
 更新網站時：
 
